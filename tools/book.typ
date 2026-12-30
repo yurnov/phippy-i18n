@@ -246,6 +246,9 @@
 }
 
 #let credits-page(page) = {
+  // Centred lines gain nothing from hyphenation, and it splits people's names.
+  set text(hyphenate: false)
+
   // The CNCF logo goes under the opening line, where the original has it.
   // Width only, never a height as well: the brand guidelines are explicit that
   // the mark must not be scaled away from its own proportions.
@@ -299,6 +302,9 @@
 }
 
 #let illustrated-page(page, align-as: "justify", size: 16pt) = {
+  // Hyphenation evens out justified lines. The dedication is centred.
+  set text(hyphenate: align-as == "justify")
+
   at(0pt, 0pt, art(page))
   fade-out()
   caption(paragraphs(page), align-as: align-as, size: size)
@@ -354,6 +360,9 @@
 }
 
 #let back-page(page) = {
+  // Centred like the credits, so no hyphenation here either.
+  set text(hyphenate: false)
+
   place(top + left, rect(width: PW, height: PH, fill: wash-fill(PH)))
   place(top + left, dx: 146pt, dy: 210pt, block(width: PW - 292pt, {
     set align(center)
