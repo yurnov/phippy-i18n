@@ -95,13 +95,14 @@
 
 // Every illustrated page in the original fades the artwork out behind its
 // caption rather than butting text against a hard edge.
-#let fade-out() = {
-  place(top + left, dy: FADE-TOP, rect(
+#let fade-out(bottom: FADE-BOT) = {
+  let top-edge = bottom - (FADE-BOT - FADE-TOP)
+  place(top + left, dy: top-edge, rect(
     width: PW,
     height: FADE-BOT - FADE-TOP,
     fill: gradient.linear(rgb(255, 255, 255, 0), white, angle: 90deg),
   ))
-  place(top + left, dy: FADE-BOT, rect(width: PW, height: PH - FADE-BOT, fill: white))
+  place(top + left, dy: bottom, rect(width: PW, height: PH - bottom, fill: white))
 }
 
 #let bullets(items) = {
@@ -305,7 +306,9 @@
   set text(hyphenate: align-as == "justify")
 
   at(0pt, 0pt, art(page))
-  fade-out()
+  // The p16 illustration is shorter than the rest. The fade has to finish where
+  // the picture does, or its bottom edge shows as a line through the caption.
+  context fade-out(bottom: calc.min(FADE-BOT, measure(art(page)).height))
   caption(paragraphs(page), align-as: align-as, size: size)
 }
 
