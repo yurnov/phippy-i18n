@@ -12,19 +12,21 @@ in the Ukrainian documentation was used to settle it.
 
 ## Research basis
 
-- **No Ukrainian localization exists at `kubernetes.io/uk/docs/`** for the specific concept
-  pages this book needed (Pods, Services, Namespaces, Volumes, Labels, ReplicaSets all
-  404 at time of writing — only landing/index pages and the glossary are translated). The
-  `kubernetes-i18n-ukrainian/website` fork some sources reference is a tracking fork with no
+- **`kubernetes.io/uk/docs/` is now almost fully translated.** When these terms were first
+  chosen, only the landing pages and the glossary existed; the concept pages for Pods, Services,
+  Namespaces, Volumes, Labels and ReplicaSets were added from 2026-10-31. The terms below were
+  checked again on 2026-12-30 against `content/uk/docs` at `1269222d`. "Current pages" means
+  those 629 files, without the contributor guide, and the counts skip code and comments.
+- The `kubernetes-i18n-ukrainian/website` fork some sources reference is a tracking fork with no
   `content/uk` of its own.
-- **What does exist and is authoritative:** the Ukrainian glossary under
+- **Main sources:** the Ukrainian glossary under
   `kubernetes/website` (`content/uk/docs/reference/glossary/*.md`, live at
   `kubernetes.io/uk/docs/reference/glossary/`) and the Ukrainian contributors' own style
   guide: **`kubernetes.io/uk/docs/contribute/localization_uk/`** ("Рекомендації з перекладу
   українською мовою"), which includes an explicit rule for how Kubernetes object names are
   handled and a term dictionary. This is the single strongest source used below — cited as
   *loc_uk* — because it is written by the Ukrainian K8s docs team specifically to fix this
-  question.
+  question. Current pages do not always follow it; where they differ, the row says so.
 - **CNCF Cloud Native Glossary (`glossary.cncf.io` / `github.com/cncf/glossary`) has no
   Ukrainian localization.** `content/` in that repo lists `bn de en es fr hi it ja ko pt-br
   ru tr ur vi zh-cn zh-tw` — no `uk`. Not used as a source for that reason (and Russian was
@@ -42,14 +44,11 @@ vowel-ending singular is not declined (`Service`, `Volume`, `Namespace`); plural
 bare English form (`Pods`, `Services`, `Volumes` — not a Ukrainianized `-и`/`-ів` ending).
 
 The plural rule is stated explicitly in loc_uk ("У множині використовуємо англійську форму:
-користуватися Services, спільні Volumes"), while the glossary pages `pod.md`, `label.md` and
-`service.md` use `Podʼи`/`Serviceʼи`/`Podʼів` instead. The file modification dates do not
-establish which wording is newer (those pages 2026-02, `localization_uk.md` 2024-01; file
-dates, not per-line blame). The two parts of the Ukrainian team's own material disagree,
-and `namespace.md` does both at once — `Простори імен` in its prose, and `Pods, Deployments,
-Services` in bare English plural. The written rule is followed here. The choice still needs a
-native reviewer's confirmation: the apostrophe plural reads more smoothly aloud and may be
-more familiar.
+користуватися Services, спільні Volumes"). Current pages mostly follow it, with one large
+exception: Pod is declined. `Podʼи`, `Podʼів` and the other plural forms appear 3,616 times
+against 24 for bare `Pods`, while `Services` (230), `ReplicaSets` (63) and `Deployments` (61)
+stay in English. The written rule is followed here for every kind, Pod included. See Open
+questions.
 
 ## Term table
 
@@ -59,28 +58,33 @@ more familiar.
 | Pod (API kind) | Pod (declined: Pod'а gen.sg, Pod'ом instr.sg; plural Pods) | loc_uk core rule; matches `glossary/pod.md`. |
 | Service (API kind) | Service (undeclined, vowel-ending; plural Services) | loc_uk dictionary: two separate entries — "Service \| Service (як об'єкт Kubernetes)" vs "service \| сервіс (як службова програма)". **Service** is used when naming the object itself (p17: "Service повідомляє…", "порти Service"). |
 | service (generic/common noun) | сервіс | loc_uk dictionary, same entry as above; also matches "виявлення сервісу" in the same dictionary. Used for "what services your application provides" (p17). |
-| service discovery | виявлення сервісу | loc_uk dictionary, exact entry (singular "сервісу", not plural — differs from the older `what-is-kubernetes.md` page which uses plural "Виявлення сервісів"; the dictionary was followed as the more deliberately curated term list). |
-| ReplicaSet | ReplicaSet (undeclined save via apostrophe pattern; plural ReplicaSets) | Not in loc_uk's dictionary table by name, but covered by the general object-name rule and listed alongside Deployment/DaemonSet/StatefulSet as untranslated in `content/uk/docs/concepts/_index.md`. The English source book already capitalizes "ReplicaSets" as a proper term (p14–15), so no change of register was needed. |
-| replica | репліка (note pages and p16), копія (p20) | loc_uk dictionary has "replica \| репліка", kept in the notes and glossed there as «копія Pod'а». On p16, «репліка» preserves the link to ReplicaSets on p15; on p20, «копія» renders the English "replicated pod". «Репліка» also means a line of dialogue in general Ukrainian. |
-| Namespace (API kind) | простір імен (translated, lowercase) | **Deviates from loc_uk's literal object-name rule**, which lists Namespace among the untranslated kinds. The actual live page `kubernetes.io/uk/docs/reference/glossary/namespace.md` was followed instead: its title is "Namespace" but `aka: Простір імен`, and the entire body prose uses "Простори імен" throughout, never bare "Namespace". Why that page departs from the written rule is not stated there, so no reason is assumed here. It also reads far better aloud in a children's book than leaving "Namespace" bare mid-sentence. **Flagged for reviewer**: this is a judgment call between two K8s-team sources that disagree with each other. |
-| Volume (API kind) | Volume (undeclined, vowel-ending) | loc_uk core rule, kept as the object name. (Unlike `namespace`, which the live glossary page translates in its own prose. `том` does exist as a Ukrainian rendering of `volume` in disk tooling — `parted`, `util-linux` — but there it refers to storage media and partitions, not to the Kubernetes object.) |
+| service discovery | виявлення сервісу | loc_uk dictionary, exact entry, in the singular. Current pages use the plural "виявлення сервісів" (14 times; the singular does not occur outside loc_uk). See Open questions. |
+| ReplicaSet | ReplicaSet (plural ReplicaSets) | Not in loc_uk's dictionary table by name, but covered by the general object-name rule, and `glossary/replica-set.md` keeps it in English. The English source book already capitalizes "ReplicaSets" as a proper term (p14–15), so no change of register was needed. The genitive on p15 is left undeclined — see Open questions. |
+| replica | репліка (note pages and p16), копія (p20) | loc_uk dictionary has "replica \| репліка", kept in the notes and glossed there as «копія Pod'а»; `glossary/replica.md` explains it the same way ("копії обʼєктів Pod"). On p16, «репліка» preserves the link to ReplicaSets on p15; on p20, «копія» renders the English "replicated pod". «Репліка» also means a line of dialogue in general Ukrainian. |
+| Namespace (API kind) | простір імен (translated, lowercase) | **Deviates from loc_uk's literal object-name rule**, which lists Namespace among the untranslated kinds. Current pages translate it: "простір імен" in all its forms appears 1,248 times against 37 for "Namespace". `glossary/namespace.md` keeps the English title with `aka: Простір імен`. It also reads far better aloud in a children's book than a bare "Namespace" mid-sentence. The reviewer agreed (issue #2, item 9). At its first mention, on p20, the English term follows in parentheses, since that is the word a reader will search for. |
+| Volume (API kind) | Volume (undeclined, vowel-ending) | loc_uk core rule, kept as the object name. Current pages translate it as `том`: `glossary/volume.md` is titled "Том" and the concept page "Томи". See Open questions. |
 | label | мітка | loc_uk dictionary, exact entry; matches `glossary/label.md`. |
 | name tag (Story-page metaphor for label) | бейджик | Deliberate departure from "мітка" on Story pages only — see Adaptations below. |
-| node | вузол | loc_uk dictionary, exact entry (the one explicit exception to "don't translate object names"). Not actually used in the book's running text (the word "node" never appears in `en.md`), but documented per task requirement. |
+| node | вузол | loc_uk dictionary, exact entry (the one explicit exception to "don't translate object names"). Not actually used in the book's running text (the word "node" never appears in `en.md`), listed for completeness. |
 | cluster | кластер | Transliterated, fully naturalized, regular masculine declension (кластер, кластера…) — not treated as an "object name" requiring apostrophe declension. Used at p21 ("частин кластера") for "the cluster". Confirmed usage throughout `kubernetes.io/uk` (e.g. `glossary/cluster.md` title "Кластер"). |
-| container | контейнер | Transliterated, fully naturalized, regular declension — confirmed via `glossary/container.md` ("Контейнери відокремлюють застосунки…"), used throughout `what-is-kubernetes.md`. |
+| container | контейнер | Transliterated, fully naturalized, regular declension — confirmed via `glossary/container.md` ("Контейнери відокремлюють застосунки…"), used throughout `concepts/overview/_index.md`. |
 | app / application (generic, technical register) | застосунок | loc_uk dictionary, exact entry; the established Ukrainian K8s-docs term (not "додаток", which reads as "mobile app" in general Ukrainian usage). Used on Note pages. |
-| app / application (Phippy herself, Story register) | програма | **Deliberate deviation from "застосунок" on Story pages.** "Застосунок" is grammatically masculine; Phippy is female throughout per the brief. Rather than fight Ukrainian gender agreement sentence by sentence, Story pages use "програма" (grammatically feminine), which lets "вона" (she) agree naturally everywhere Phippy is described. Note pages, which never personify the app, use "застосунок" as normal. See Adaptations below. |
+| app / application (Phippy herself, Story register) | програма | **Deliberate deviation from "застосунок" on Story pages.** "Застосунок" is grammatically masculine; Phippy is *she* throughout the original. Rather than fight Ukrainian gender agreement sentence by sentence, Story pages use "програма" (grammatically feminine), which lets "вона" (she) agree naturally everywhere Phippy is described. Note pages, which never personify the app, use "застосунок" as normal. See Adaptations below. |
 | hosting provider | хостинг-провайдер | Not a Kubernetes term — general Ukrainian tech vocabulary. Standard, widely used compound loanword, regular masculine declension. |
-| filesystem | файлова система | Confirmed via `content/uk/docs/concepts/overview/what-is-kubernetes.md` ("власну файлову систему"). |
+| filesystem | файлова система | Confirmed via `concepts/overview/_index.md` ("власну файлову систему"). |
 | web server | вебсервер | Written as one word under Ukrainian Orthography (2026), § 35, part 6(2), which joins compounds with the loan prefix `веб-`. Not a Kubernetes-specific term, so no docs precedent needed. |
-| environment | середовище | Standard, unambiguous; matches `glossary` usage of "середовище" for "environment" throughout `kubernetes.io/uk`. (Not evidence from control-plane contexts: `control plane` is `Площина управління` there, and the term does not appear in this book at all.) |
-| load balancing | балансування навантаження | Confirmed via `what-is-kubernetes.md`: "Балансування навантаження". |
-| scheduling (p7 note) | «визначати, де запускати контейнери» | Rendered as the action rather than as a noun. loc_uk has no noun for it, only the verb "schedule → розподіляти (Pod'и по вузлах)"; «планування» named the term without saying what happens to a container. |
+| environment | середовище | Standard, unambiguous; matches `glossary` usage of "середовище" for "environment" throughout `kubernetes.io/uk`. (Not evidence from control-plane contexts: `control plane` is `Панель управління` there, and the term does not appear in this book at all.) |
+| load balancing | балансування навантаження | Confirmed via `concepts/overview/_index.md`: "балансування навантаження". |
+| scheduling (p7 note) | «визначати, де запускати контейнери» (bullet), «вибір місця запуску контейнерів» (caption) | Says what happens to a container instead of naming the term. Current pages use «планування» (`kube-scheduler.md`), and loc_uk has only the verb "schedule → розподіляти (Pod'и по вузлах)". |
 | distribution (p7 note) | розподіл контейнерів між машинами | Rendered descriptively as distributing containers across machines, keeping the original's separate mentions of scheduling and distribution. «Розповсюдження» reads as distributing information. |
-| storage backend | система зберігання даних | No K8s-uk precedent found for this exact compound. "backend" alone is attested as "бекенд" (loc_uk dictionary), but stacking it as "бекенд сховища" reads as an awkward doubled loanword; a plain descriptive phrase was used instead, consistent with "сховища інформації" used as the Storage section title in `content/uk/docs/concepts/storage/_index.md`. |
-| production (p9 note) | робоче середовище | loc_uk dictionary has "production \| прод" (community slang), too casual for a neutral register. «Продакшн-середовище» was the earlier choice; «робоче середовище» says the same in plain Ukrainian, with a short gloss for a child on p9. |
-| replication controller (p16) | контролер реплікації | The English source text itself uses the legacy pre-ReplicaSet term "replication controller" at p16 (an artifact of the original book, not something this translation invented — `en.md` is not edited). Translated descriptively rather than as a proper noun, since "ReplicationController" is not in the untranslated-kinds list and the book already introduced "ReplicaSet" as the named concept one page earlier. "контролер" itself confirmed via loc_uk dictionary ("controller \| контролер"). |
+| storage backend | система зберігання даних | "система зберігання" is used on current pages (20 times), next to "бекенд сховища" (12 times), which reads as an awkward doubled loanword in a children's book. |
+| production (p9 note) | робоче середовище | loc_uk dictionary has "production \| прод" (community slang), too casual for a neutral register. «Продакшн-середовище» was the earlier choice; «робоче середовище» says the same in plain Ukrainian, with a short gloss for a child on p9. Current pages use «промислове середовище» or «промислове оточення». |
+| replication controller (p15, p16) | контролер реплікації | Translated descriptively because the original writes it in lowercase inside the story. `ReplicationController` is a real API kind, superseded by ReplicaSet; a bullet added on p15 says so, because p16 uses the older term right after ReplicaSet is introduced. The lowercase form also occurs on current pages, and "контролер" is in the loc_uk dictionary. |
+| rolling deploys / rolling deployments (p15) | послідовні оновлення | loc_uk dictionary: "rolling update \| послідовне оновлення". Current pages mostly say "поетапне оновлення" (65 times against 3). See Open questions. |
+| pod template (p15) | шаблон Pod'а | Matches current pages ("шаблон Podʼа"). |
+| label selector (p17) | селектор міток | Matches current pages ("селектор міток"). |
+| overlay network (p13) | оверлейна мережа | Matches current pages ("оверлейна мережа"). |
+| block storage (p19) | блочне сховище | Current pages prefer "блоковий" («блоковий пристрій», «блоковий том»), but the exact phrase "блочне сховище" occurs once too. See Open questions. |
 | project (Kubernetes project) | проєкт | Modern Ukrainian orthography (2019 reform) spelling, used consistently instead of the older "проект". |
 
 ## Character names
@@ -102,10 +106,9 @@ more familiar.
   deriving from it (p9).** This etymological joke survives translation intact, because
   Ukrainian borrowed the same Greek root (κυβερνάω) into "кібернетика" and "губернатор" just
   as English did into "cybernetic" and "gubernatorial" — no adaptation required, just an
-  accurate translation. Phrasing of the Greek-origin sentence itself echoes the wording
-  already used on `kubernetes.io/uk/docs/concepts/overview/what-is-kubernetes.md`
-  ("Назва Kubernetes походить з грецької та означає керманич...") for consistency with
-  existing Ukrainian K8s writing, adapted to this book's "ship's captain" framing.
+  accurate translation. "Керманич" is also the word `kubernetes.io/uk/docs/concepts/overview/`
+  uses for the Greek origin of the name; "капітан корабля" is added to keep this book's
+  "ship's captain" framing.
   English is kept in parentheses after both derived words — "«кібернетика» (Cybernetic)" —
   because the pun is about the *English* words sharing a root with "Kubernetes"; the
   parenthetical keeps that visible for a reader who wouldn't otherwise see the connection.
@@ -117,7 +120,8 @@ more familiar.
   glossary term but explicitly calls back to the story's word — "Kubernetes використовує
   мітки як «бейджики»" — so the two pages still visibly connect for the reader, matching how
   the English original puns "labels" against "nametags".
-  The same problem exists for "Volume" (p18/p19) but was left unsolved — see Open questions.
+  "Volume" (p18/p19) has no such pair: the reviewer advised against a new metaphor that the
+  illustration may not support (issue #2, item 11).
 - **"App" grammatical gender (Phippy).** See the "app / application" row above — Story pages
   use "програма" (feminine) specifically so "she" agrees naturally; Note pages use the
   standard "застосунок" (masculine) since they never personify the app. This is the single
@@ -125,38 +129,32 @@ more familiar.
   reviewer checks for consistency.
 - **Apostrophe glyph.** The plain ASCII apostrophe `'` is used throughout (for both native
   Ukrainian orthographic apostrophes like "об'єктів" and for the Kubernetes
-  loanword-declension apostrophes like "Pod'а"), matching `loc_uk` and `pod.md`. Some other
-  glossary pages (`label.md`, `service.md`, `namespace.md`) instead use the Unicode modifier
-  letter apostrophe `ʼ` (U+02BC). A single glyph was picked for the whole file rather than
-  mixing the two.
+  loanword-declension apostrophes like "Pod'а"), matching `loc_uk`. Current pages use the
+  Unicode modifier letter apostrophe `ʼ` (U+02BC) instead; it appears here only when quoting
+  them.
+- **Added explanations (p9, p15, p17, p20).** A few short glosses are not in the English: what
+  a working environment is (p9), what a replica is and how the replication controller relates to
+  ReplicaSet (p15), what service discovery gives an application (p17), and the English word
+  "Namespace" (p20). They are listed in `NOTICE.md`.
 - **"Boat" vs "ship" (p8, p22).** The English text uses "ship" and "boat" somewhat
   interchangeably for the same vessel (e.g. p8: "a gigantic ship... it looked like one huge
   boat"). A literal "човен" for "boat" reads as a small rowboat in Ukrainian, undercutting
   "gigantic" — "корабель"/"судно" were used as the Ukrainian stylistic pair instead, keeping
   the vessel's scale consistent throughout rather than the English's word choice.
 
-## Open questions for a native-speaker reviewer
+## Open questions
 
-1. **Namespace: translated ("простір імен") vs. the literal object-name rule.** The live
-   glossary page was followed over the written style-guide rule (see table above) because it
-   reads better and matches what a Ukrainian reader would actually find on kubernetes.io/uk
-   — but this is a real disagreement between two parts of the K8s-uk team's own material, not
-   a clean-cut choice. Worth a second opinion.
-2. **Plural declension of Pod/Service/Volume/ReplicaSet** — bare English plural (`Pods`) per
-   the written rule, vs. the apostrophe-Cyrillic plural (`Podʼи`) actually used in some live
-   glossary pages. The written rule was applied; a native speaker reading the book aloud may
-   find the bare-English-plural mid-sentence (e.g. "іншим Pods") more awkward than expected —
-   worth reading the whole book aloud before settling this.
-3. **"Volume" has no name-tag-style Story/Note bridge** the way Pod/label/ReplicaSet do — p18
-   just says "put it in a Volume" with no softer Story-register word first. Given how well the
-   бейджик/мітка pairing worked for labels, a reviewer might want a similar warm Story-page
-   word for Volume (something like "скринька"/"комора" as a container-for-your-things
-   metaphor) with "Volume" reserved for the Note. It was left as plain "Volume" on both pages,
-   to avoid inventing an unsourced metaphor without a second opinion.
-4. **The p7 Note now names the action** ("визначати, де запускати контейнери… розподіляти їх
-   між машинами") rather than using a noun, because loc_uk has no noun for scheduling and
-   «планування» said nothing about what happens to a container. Worth checking against how
-   the (not-yet-translated) `kube-scheduler` concept page eventually renders it.
-5. **"робоче середовище" instead of the community-slang "прод"** (loc_uk dictionary's actual
-   entry) for p9 — a deviation from the sourced term, chosen for register: neutral rather
-   than insider-casual, and plain enough for a child with the gloss that follows it.
+The glossary and the book text were reviewed by Vitalii Bondar, a native speaker (issue #2,
+PR #3). What is left are decisions for this edition. In most of them the written rule or
+dictionary (loc_uk) and current pages disagree.
+
+1. **Plural of Pod: `Pods` or `Pod'и`.** loc_uk asks for `Pods`; current pages decline Pod and
+   leave the other kinds in English. The reviewer finds `Pod'и` better read aloud. The book uses
+   `Pods` everywhere, so it is consistent either way.
+2. **`Volume` or `том`.** loc_uk keeps `Volume`; current pages use `том`. For Namespace this
+   glossary sided with the pages, so keeping `Volume` needs its own reason.
+3. **Genitive of ReplicaSet (p15, "попередник ReplicaSet").** By the core rule it would be
+   `ReplicaSet'а`; current pages never decline it.
+4. **Service discovery (p17): "виявлення сервісу" or "виявлення сервісів".**
+5. **Rolling deploys (p15): "послідовні" or "поетапні оновлення".**
+6. **Block storage (p19): "блочне" or "блокове сховище".**
