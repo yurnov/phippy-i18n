@@ -66,7 +66,7 @@ Pewnego dnia przypłynął dobrotliwy wieloryb. Zasugerował, że mała Phippy m
 
 - Trzeba nimi zarządzać
 - Sieć to trudna sprawa
-- Kontenery trzeba planować, dystrybuować i równoważyć ich obciążenie
+- Trzeba decydować, gdzie uruchamiać kontenery, rozdzielać je między maszyny i równoważyć obciążenie
 - A dane trzeba *gdzieś* przechowywać
 
 Kontener zapewnia odizolowany kontekst, w którym aplikacja może działać razem ze swoim środowiskiem. Odizolowanymi kontenerami trzeba jednak często zarządzać i łączyć je ze światem zewnętrznym. Wyzwaniem są tu między innymi współdzielone systemy plików, sieć, planowanie, równoważenie obciążenia oraz dystrybucja.
