@@ -6,10 +6,14 @@ starting with *The Illustrated Children's Guide to Kubernetes*.
 The text lives in Markdown. A GitHub Actions run turns it into a typeset PDF on every push,
 using the original illustrations.
 
-> **This is an unofficial community translation.** It is not published or endorsed by CNCF.
+> **These are community translations.** CNCF has agreed that the Ukrainian and Polish editions of
+> *The Illustrated Children's Guide to Kubernetes* no longer have to be labelled unofficial. That
+> covers these two editions only: any other language or book added here is an unofficial
+> translation, not published or endorsed by CNCF.
+>
 > The original characters, text and artwork are copyright The Linux Foundation on behalf of
 > the Cloud Native Computing Foundation, licensed **CC-BY-4.0**, which is what makes this
-> possible. See [`NOTICE.md`](NOTICE.md) for full attribution.
+> possible. See [`NOTICE.md`](NOTICE.md) for full attribution and the status of each edition.
 
 ## Getting the PDFs
 

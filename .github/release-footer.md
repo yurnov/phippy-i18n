@@ -1,1 +1,1 @@
-Unofficial community translations of the CNCF Phippy books, built from this tag. Original work copyright The Linux Foundation on behalf of the CNCF, licensed CC-BY-4.0; these translations carry the same licence. See NOTICE.md.
+Community translations of the CNCF Phippy books, built from this tag. Original work copyright The Linux Foundation on behalf of the CNCF, licensed CC-BY-4.0; these translations carry the same licence. See NOTICE.md for attribution and the status of each edition.

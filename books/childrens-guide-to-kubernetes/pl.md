@@ -37,7 +37,7 @@ Tłumaczenie polskie
 
 > Phippy, Kapitan Kube oraz The Children's Illustrated Guide to Kubernetes są objęte prawami autorskimi The Linux Foundation, działającej w imieniu Cloud Native Computing Foundation. Są udostępnione na licencji Creative Commons Uznanie autorstwa 4.0 Międzynarodowe (CC-BY-4.0). Zobacz phippy.io.
 >
-> To jest nieoficjalne tłumaczenie społecznościowe. Nie jest publikowane ani zatwierdzone przez CNCF. Tłumaczenie udostępniane jest na tych samych warunkach — CC-BY-4.0.
+> To jest tłumaczenie społecznościowe, udostępniane na tych samych warunkach — CC-BY-4.0.
 
 ## p3 — dedykacja
 
@@ -197,6 +197,6 @@ I tak Phippy żyła długo i szczęśliwie.
 
 Ilustrowany przewodnik dla dzieci po Kubernetesie
 
-Oryginał © The Linux Foundation, w imieniu Cloud Native Computing Foundation, na licencji CC-BY-4.0. Nieoficjalne tłumaczenie społecznościowe, udostępniane na tych samych warunkach.
+Oryginał © The Linux Foundation, w imieniu Cloud Native Computing Foundation, na licencji CC-BY-4.0. Tłumaczenie społecznościowe, udostępniane na tych samych warunkach.
 
 phippy.io

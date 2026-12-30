@@ -37,7 +37,7 @@ reviewers:
 
 > Права на персонажів Фіппі, капітана Кюба та на книгу The Children's Illustrated Guide to Kubernetes належать The Linux Foundation від імені Cloud Native Computing Foundation. Вони поширюються за ліцензією Creative Commons Attribution 4.0 International (CC-BY-4.0). Див. phippy.io.
 >
-> Це неофіційний переклад спільноти. Його не публікує і не схвалює CNCF. Переклад поширюється на тих самих умовах — CC-BY-4.0.
+> Це переклад спільноти, який поширюється на тих самих умовах — CC-BY-4.0.
 
 ## p3 — присвята
 
@@ -198,6 +198,6 @@ Volume — це місце, звідки контейнери можуть от�
 
 Ілюстрований дитячий путівник по Kubernetes
 
-Оригінал — © The Linux Foundation від імені Cloud Native Computing Foundation, ліцензія CC-BY-4.0. Неофіційний переклад спільноти, поширюється на тих самих умовах.
+Оригінал — © The Linux Foundation від імені Cloud Native Computing Foundation, ліцензія CC-BY-4.0. Переклад спільноти, поширюється на тих самих умовах.
 
 phippy.io
