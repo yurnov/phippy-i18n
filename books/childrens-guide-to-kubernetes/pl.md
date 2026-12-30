@@ -6,6 +6,7 @@ status: draft
 translators:
   - Yuriy Novostavskiy
 reviewers:
+  - Justyna Misiak
 ---
 
 Tłumaczenie polskie. Przetłumaczone z pliku `en.md` w tym samym katalogu — angielskiego
@@ -32,6 +33,7 @@ Oto ludzie, którym to zawdzięczamy...
 Tłumaczenie polskie
 
 - Tłumaczenie: Yuriy Novostavskiy
+- Redakcja: Justyna Misiak
 
 > Phippy, Kapitan Kube oraz The Children's Illustrated Guide to Kubernetes są objęte prawami autorskimi The Linux Foundation, działającej w imieniu Cloud Native Computing Foundation. Są udostępnione na licencji Creative Commons Uznanie autorstwa 4.0 Międzynarodowe (CC-BY-4.0). Zobacz phippy.io.
 >

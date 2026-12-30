@@ -3,6 +3,9 @@
 Ten słownik określa, jak zostały przetłumaczone terminy techniczne w polskiej wersji książek
 Phippy & Friends.
 
+Słownik i tekst książki zrecenzowała Justyna Misiak, dla której język polski jest językiem
+ojczystym.
+
 Polskie odpowiedniki zostały dobrane przede wszystkim na podstawie terminologii używanej w
 oficjalnej polskiej dokumentacji Kubernetesa (`kubernetes.io/pl/`, źródło: repo
 `kubernetes/website`, katalog `content/pl/`). W miarę możliwości sprawdzono również CNCF Cloud
@@ -124,32 +127,3 @@ ponownie w grudniu 2026 roku.
   tekst brzmiał naturalnie podczas czytania dziecku na głos. Notatki techniczne pozbawiono
   narracyjnych ozdobników i utrzymano w rejestrze zbliżonym do polskiej dokumentacji
   technicznej.
-
-## Stan recenzji i kwestie otwarte
-
-Terminologia oraz treść tego słownika zostały zrecenzowane przez osobę, dla której język polski
-jest językiem ojczystym (październik 2026). Recenzja doprecyzowała uzasadnienia i źródła
-poszczególnych decyzji, nie zmieniła natomiast żadnej z nich.
-
-Otwarta pozostaje ocena samego tekstu książki
-([`books/childrens-guide-to-kubernetes/pl.md`](../books/childrens-guide-to-kubernetes/pl.md)).
-Zgodnie z `CONTRIBUTING.md` najważniejszym kryterium recenzji jest ogólne brzmienie części
-fabularnej podczas czytania jej dziecku na głos i wymaga ono oceny osoby, dla której język
-polski jest językiem ojczystym lub która posługuje się nim z naturalną płynnością. Sama
-weryfikacja poprawności terminologii technicznej nie jest wystarczająca.
-
-Przy takiej lekturze warto zweryfikować w szczególności:
-
-- Formy **ReplicaSet** (ReplicaSetu / ReplicaSetem / ReplicaSety) utworzono zgodnie z zasadami
-  polskiej odmiany podobnych terminów, ponieważ nie ma polskiej wersji dokumentacji, na której
-  można byłoby się oprzeć. Warto sprawdzić, czy brzmią naturalnie w zdaniach książki, a nie
-  tylko w tabeli powyżej.
-- **Identyfikator** jako odpowiednik „name tag” w części fabularnej został wybrany tak, aby
-  umożliwić późniejsze naturalne przejście do technicznego pojęcia „etykiety”. Warto sprawdzić,
-  czy takie użycie słowa jest zrozumiałe i naturalne, zwłaszcza podczas czytania tekstu dziecku
-  na głos.
-
-Osobną kwestią — nie językową, lecz projektową — jest konsekwentne stosowanie terminu
-**„przestrzeń nazw”** zamiast odmienianej formy „Namespace'a”. Polska dokumentacja używa obu
-wariantów, natomiast w książce dla dzieci przyjęto jedną, spolszczoną formę. Wymaga to
-potwierdzenia pod kątem spójności z ewentualnymi kolejnymi książkami z serii.
