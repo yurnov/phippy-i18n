@@ -54,7 +54,7 @@ Dawno, dawno temu żyła sobie aplikacja o imieniu Phippy. Była prostą aplikac
   - Serwer WWW
   - Różne elementy systemu operacyjnego
 
-Aplikacja posiada środowisko, od którego zależy jej działanie. W przypadku aplikacji PHP środowisko to może obejmować serwer WWW, dostępny do odczytu system plików oraz sam silnik PHP.
+Aplikacja ma środowisko, od którego zależy jej działanie. W przypadku aplikacji PHP środowisko to może obejmować serwer WWW, dostępny do odczytu system plików oraz sam silnik PHP.
 
 ## p6 — opowieść: wieloryb
 
@@ -73,7 +73,7 @@ Kontener zapewnia odizolowany kontekst, w którym aplikacja może działać raze
 
 ## p8 — opowieść: Kapitan Kube
 
-Wieloryb wzruszył ramionami. „Przykro mi, mała” — powiedział i zniknął pod powierzchnią oceanu. Ale zanim Phippy zdążyła się choćby zasmucić, na horyzoncie pojawił się kapitan, sterujący ogromnym statkiem. Statek zbudowany był z dziesiątek tratw powiązanych ze sobą, ale z zewnątrz wyglądał jak jeden wielki okręt.
+Wieloryb wzruszył ramionami. „Przykro mi, mała” — powiedział i zniknął pod powierzchnią oceanu. Ale zanim Phippy zdążyła się choćby zasmucić, na horyzoncie pojawił się kapitan, sterujący ogromnym statkiem. Statek zbudowany był z dziesiątek tratw powiązanych ze sobą, ale z zewnątrz wyglądał jak jeden wielki statek.
 
 „Witaj, mała aplikacjo! Nazywam się Kapitan Kube” — powiedział mądry, stary kapitan.
 
@@ -111,7 +111,7 @@ Kapitan Kube zasugerował, że aplikacja mogłaby przenieść swój kontener do 
 - Udajemy, że jeden z tych kontenerów nie istnieje
 - Pod jest połączony z resztą środowiska przez sieć nakładkową
 
-Pod reprezentuje uruchamialną jednostkę pracy. Zazwyczaj wewnątrz Poda działa pojedynczy kontener, ale gdy kilka kontenerów jest ze sobą ściśle powiązanych, można zdecydować się na uruchomienie więcej niż jednego kontenera w obrębie tego samego Poda. Kubernetes bierze na siebie zadanie podłączenia Poda do sieci i do reszty środowiska Kubernetesa.
+Pod reprezentuje jednostkę pracy, którą można uruchomić. Zazwyczaj wewnątrz Poda działa pojedynczy kontener, ale gdy kilka kontenerów jest ze sobą ściśle powiązanych, można zdecydować się na uruchomienie więcej niż jednego kontenera w obrębie tego samego Poda. Kubernetes bierze na siebie zadanie podłączenia Poda do sieci i do reszty środowiska Kubernetesa.
 
 ## p14 — opowieść: klonowanie
 
@@ -135,7 +135,7 @@ Przez wiele dni i nocy mała aplikacja cieszyła się swoim Podem i swoimi repli
 
 Kapitan Kube uśmiechnął się łagodnie. „Mam coś w sam raz dla ciebie”.
 
-Nie zdążył nawet skończyć zdania, gdy między kontrolerem replikacji Phippy a resztą statku otworzył się tunel. Kapitan Kube roześmiał się serdecznie: „Nawet gdy twoje klony będą przychodzić i odchodzić, ten tunel tu zostanie, żebyś mogła odkrywać inne Pody, a one mogły odkrywać ciebie!”
+Nie zdążył nawet skończyć zdania, gdy między kontrolerem replikacji Phippy a resztą statku otworzył się tunel. Kapitan Kube roześmiał się serdecznie: „Nawet gdy twoje klony będą przychodzić i odchodzić, ten tunel tu zostanie, żebyś mogła odnajdywać inne Pody, a one mogły odnajdywać ciebie!”
 
 ## p17 — notatka: usługi
 
@@ -145,7 +145,7 @@ Nie zdążył nawet skończyć zdania, gdy między kontrolerem replikacji Phippy
 - Zapewniają wykrywanie usług
 - Zapewniają równoważenie obciążenia
 - Zapewniają stały adres usługi
-- Znajdują Pody po selektorze etykiet
+- Znajdują Pody za pomocą selektora etykiet
 
 Usługa informuje resztę środowiska Kubernetesa (w tym inne Pody i ReplicaSety) o tym, jakie usługi udostępnia Twoja aplikacja. Podczas gdy Pody powstają i znikają, adres IP oraz port usługi pozostają niezmienne. Inne aplikacje mogą odnaleźć Twoją usługę dzięki mechanizmowi wykrywania usług w Kubernetesie.
 
@@ -169,7 +169,7 @@ Ale Goldie wiedziała, co robić: „A może schowasz go w woluminie?”
   - Gluster…
 - Pody mogą montować woluminy jak systemy plików
 
-Wolumin reprezentuje miejsce, do którego kontenery mogą uzyskiwać dostęp i w którym mogą przechowywać dane. Wolumin pojawia się jako część lokalnego systemu plików. Za woluminami mogą stać różne mechanizmy przechowywania danych: lokalna pamięć masowa, Ceph, Gluster, blokowa pamięć masowa w chmurze i wiele innych backendów pamięci masowej.
+Wolumin reprezentuje miejsce, do którego kontenery mogą uzyskiwać dostęp i w którym mogą przechowywać dane. Wolumin jest widoczny jako część lokalnego systemu plików. Za woluminami mogą stać różne mechanizmy przechowywania danych: lokalna pamięć masowa, Ceph, Gluster, blokowa pamięć masowa w chmurze i wiele innych backendów pamięci masowej.
 
 ## p20 — opowieść: prywatność
 
