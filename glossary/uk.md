@@ -10,6 +10,9 @@ under `kubernetes/website`. Names and terms that the Ukrainian technical communi
 uses in English were not force-translated. Where doubt remained, the wording already present
 in the Ukrainian documentation was used to settle it.
 
+The glossary and the book text were reviewed by Vitalii Bondar, a native speaker (issue #2,
+PR #3).
+
 ## Research basis
 
 - **`kubernetes.io/uk/docs/` is now almost fully translated.** When these terms were first
@@ -65,7 +68,7 @@ declined. The book follows that usage. The reviewer also found `Pod'и` better r
 | ReplicaSet | ReplicaSet (plural ReplicaSets) | Not in loc_uk's dictionary table by name, but covered by the general object-name rule, and `glossary/replica-set.md` keeps it in English. The English source book already capitalizes "ReplicaSets" as a proper term (p14–15), so no change of register was needed. Not declined, per the core rule above (p15: "попередник ReplicaSet"). |
 | replica | репліка (note pages and p16), копія (p20) | loc_uk dictionary has "replica \| репліка", kept in the notes and glossed there as «копія Pod'а»; `glossary/replica.md` explains it the same way ("копії обʼєктів Pod"). On p16, «репліка» preserves the link to ReplicaSets on p15; on p20, «копія» renders the English "replicated pod". «Репліка» also means a line of dialogue in general Ukrainian. |
 | Namespace (API kind) | простір імен (translated, lowercase) | **Deviates from loc_uk's literal object-name rule**, which lists Namespace among the untranslated kinds. Current pages translate it: "простір імен" in all its forms appears 1,248 times against 37 for "Namespace". `glossary/namespace.md` keeps the English title with `aka: Простір імен`. It also reads far better aloud in a children's book than a bare "Namespace" mid-sentence. The reviewer agreed (issue #2, item 9). At its first mention, on p20, the English term follows in parentheses, since that is the word a reader will search for. |
-| Volume (API kind) | Volume (undeclined, vowel-ending) | loc_uk core rule, kept as the object name. Current pages translate it as `том`: `glossary/volume.md` is titled "Том" and the concept page "Томи". See Open questions. |
+| Volume (API kind) | Volume (undeclined, vowel-ending) | loc_uk core rule, kept as the object name. Current pages translate it as `том`: `glossary/volume.md` is titled "Том" and the concept page "Томи". The English name stays because on p18 a present is put into it, and "покласти подарунок у том" reads as putting it into a book. |
 | label | мітка | loc_uk dictionary, exact entry; matches `glossary/label.md`. |
 | name tag (Story-page metaphor for label) | бейджик | Deliberate departure from "мітка" on Story pages only — see Adaptations below. |
 | node | вузол | loc_uk dictionary, exact entry (the one explicit exception to "don't translate object names"). Not actually used in the book's running text (the word "node" never appears in `en.md`), listed for completeness. |
@@ -87,7 +90,7 @@ declined. The book follows that usage. The reviewer also found `Pod'и` better r
 | pod template (p15) | шаблон Pod'а | Matches current pages ("шаблон Podʼа"). |
 | label selector (p17) | селектор міток | Matches current pages ("селектор міток"). |
 | overlay network (p13) | оверлейна мережа | Matches current pages ("оверлейна мережа"). |
-| block storage (p19) | блочне сховище | Current pages prefer "блоковий" («блоковий пристрій», «блоковий том»), but the exact phrase "блочне сховище" occurs once too. See Open questions. |
+| block storage (p19) | блочне сховище | Current pages prefer "блоковий" («блоковий пристрій», «блоковий том»), but for storage itself "блочне" and "блокове" each occur once, so there is no usage to follow and the wording stays. |
 | project (Kubernetes project) | проєкт | Modern Ukrainian orthography (2019 reform) spelling, used consistently instead of the older "проект". |
 
 ## Character names
@@ -144,13 +147,3 @@ declined. The book follows that usage. The reviewer also found `Pod'и` better r
   boat"). A literal "човен" for "boat" reads as a small rowboat in Ukrainian, undercutting
   "gigantic" — "корабель"/"судно" were used as the Ukrainian stylistic pair instead, keeping
   the vessel's scale consistent throughout rather than the English's word choice.
-
-## Open questions
-
-The glossary and the book text were reviewed by Vitalii Bondar, a native speaker (issue #2,
-PR #3). What is left are decisions for this edition. In most of them the written rule or
-dictionary (loc_uk) and current pages disagree.
-
-1. **`Volume` or `том`.** loc_uk keeps `Volume`; current pages use `том`. For Namespace this
-   glossary sided with the pages, so keeping `Volume` needs its own reason.
-2. **Block storage (p19): "блочне" or "блокове сховище".**
