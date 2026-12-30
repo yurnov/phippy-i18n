@@ -24,7 +24,16 @@ Source PDF this translation works from:
 Ukrainian and Polish translations by Yuriy Novostavskiy and contributors, licensed
 **CC-BY-4.0** — the same terms as the original.
 
-This is an **unofficial community translation**, not published or endorsed by CNCF.
+## Status of the editions
+
+The Ukrainian and Polish editions of **The Illustrated Children's Guide to Kubernetes** are
+community translations. In December 2026 CNCF agreed that they no longer have to be labelled
+unofficial.
+
+That agreement covers these two editions of this one book and nothing else. Any other language
+or book added to this repository is an **unofficial community translation**, not published or
+endorsed by CNCF, and has to say so on its credits page and back cover. That changes only if
+CNCF agrees to it and the edition is listed here.
 
 ## Changes made, as CC-BY-4.0 requires stating
 
@@ -56,10 +65,11 @@ web page, or printed copy produced from this repository must:
 3. Include the text `phippy.io`, and where the medium allows, link to <https://phippy.io>.
 4. State the CC-BY-4.0 licence and indicate that changes were made (i.e. that it is a
    translation).
-5. Not imply that CNCF or the original authors endorse this translation.
+5. Not imply that CNCF or the original authors endorse the translation, and call it unofficial
+   unless it is listed under "Status of the editions" above.
 
 The generated PDFs satisfy all five: the credits page carries 1, 2 and 3 plus the translation
-credit, and 4 and 5 appear both there and on the back cover.
+credit, 4 appears both there and on the back cover, and neither page claims an endorsement.
 
 ## CNCF trademarks
 
@@ -76,7 +86,7 @@ space around it — the four things the guidelines ask for.
 
 It appears here to attribute the original work to CNCF, on the page whose purpose is
 attribution. It is not used as a mark of this translation, and the same page states plainly
-that this is an unofficial community translation which CNCF has not published or endorsed.
+that this is a community translation.
 
 ## Bundled typefaces
 

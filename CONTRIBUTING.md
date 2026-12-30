@@ -23,6 +23,9 @@ careful read is worth more here than new text.
    should the translation.
 6. **Attribution is a licence condition.** Anything derived from this repo carries the credits
    in `NOTICE.md`, the `phippy.io` attribution, and a note that changes were made.
+7. **A new language or book is unofficial.** Say so on its credits page and back cover: a
+   community translation, not published or endorsed by CNCF. CNCF's agreement to drop that label
+   covers only the editions listed in `NOTICE.md`.
 
 ## The file format
 
