@@ -28,7 +28,7 @@ reviewers:
 - Автор тексту: Matt Butcher
 - Ілюстрації: Bailey Beougher
 - Дизайн: Karen Chu
-- Ілюстрація Ґолді створена на основі персонажа Go Gopher, автор Renee French
+- Ілюстрація Ґолді створена на основі персонажа Go Gopher, автор Renee French
 
 Український переклад
 
