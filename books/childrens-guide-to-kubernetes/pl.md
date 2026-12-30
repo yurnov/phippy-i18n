@@ -43,7 +43,7 @@ Dla wszystkich rodziców, którzy próbują wytłumaczyć swoim dzieciom, czym j
 
 ## p4 — opowieść: Phippy
 
-Dawno, dawno temu żyła sobie aplikacja o imieniu Phippy. Była prostą aplikacją napisaną w PHP i miała tylko jedną stronę. Mieszkała u dostawcy hostingu, gdzie dzieliła swoje środowisko ze strasznymi, obcymi aplikacjami, których nie znała i z którymi wcale nie chciała się zadawać. Marzyła, żeby mieć własne środowisko — tylko ona i serwer WWW, które mogłaby nazwać domem.
+Dawno, dawno temu żyła sobie aplikacja o imieniu Phippy. Była prostą aplikacją napisaną w PHP i miała tylko jedną stronę. Mieszkała u dostawcy hostingu, gdzie dzieliła swoje środowisko ze strasznymi, obcymi aplikacjami, których nie znała i z którymi wcale nie chciała się zadawać. Marzyła, żeby mieć własne środowisko — tylko ona i serwer WWW, który mogłaby nazwać domem.
 
 ## p5 — notatka: środowisko
 
@@ -67,9 +67,9 @@ Pewnego dnia przypłynął dobrotliwy wieloryb. Zasugerował, że mała Phippy m
 - Trzeba nimi zarządzać
 - Sieć to trudna sprawa
 - Kontenery trzeba planować, dystrybuować i równoważyć ich obciążenie
-- A dane muszą się *gdzieś* zachować
+- A dane trzeba *gdzieś* przechowywać
 
-Kontener zapewnia odizolowany kontekst, w którym aplikacja może działać razem ze swoim środowiskiem. Odizolowanymi kontenerami trzeba jednak zwykle zarządzać i łączyć je ze światem zewnętrznym. Wyzwaniem są tu między innymi współdzielone systemy plików, sieć, planowanie, równoważenie obciążenia oraz dystrybucja.
+Kontener zapewnia odizolowany kontekst, w którym aplikacja może działać razem ze swoim środowiskiem. Odizolowanymi kontenerami trzeba jednak często zarządzać i łączyć je ze światem zewnętrznym. Wyzwaniem są tu między innymi współdzielone systemy plików, sieć, planowanie, równoważenie obciążenia oraz dystrybucja.
 
 ## p8 — opowieść: Kapitan Kube
 
@@ -131,9 +131,9 @@ ReplicaSety zapewniają sposób zarządzania dowolną liczbą Podów. ReplicaSet
 
 ## p16 — opowieść: tunel
 
-Przez wiele dni i nocy mała aplikacja cieszyła się swoim Podem i swoimi replikami. Ale mieć za całe towarzystwo tylko samą siebie — nawet jeśli jest się w N kopiach — to jednak nie to samo, co prawdziwe towarzystwo.
+Przez wiele dni i nocy mała aplikacja cieszyła się swoim Podem i swoimi replikami. Ale mieć za całe towarzystwo tylko samą siebie — nawet jeśli jest się w N kopiach — to jednak nie to samo co prawdziwe towarzystwo.
 
-Kapitan Kube uśmiechnął się łagodnie. „Mam właśnie coś takiego.”
+Kapitan Kube uśmiechnął się łagodnie. „Mam coś w sam raz dla ciebie”.
 
 Nie zdążył nawet skończyć zdania, gdy między kontrolerem replikacji Phippy a resztą statku otworzył się tunel. Kapitan Kube roześmiał się serdecznie: „Nawet gdy twoje klony będą przychodzić i odchodzić, ten tunel tu zostanie, żebyś mogła odkrywać inne Pody, a one mogły odkrywać ciebie!”
 
@@ -163,7 +163,7 @@ Ale Goldie wiedziała, co robić: „A może schowasz go w woluminie?”
 
 ### Woluminy
 
-- Dostawcy udostępniają zarówno trwałą, jak i ulotną pamięć masową
+- Dostawcy udostępniają zarówno trwałą, jak i tymczasową pamięć masową
   - Blokowa pamięć masowa w chmurze
   - Ceph
   - Gluster…
@@ -175,7 +175,7 @@ Wolumin reprezentuje miejsce, do którego kontenery mogą uzyskiwać dostęp i w
 
 Phippy uwielbiała życie na pokładzie statku Kapitana Kube i cieszyła się towarzystwem swoich nowych przyjaciół (każdy replikowany Pod Goldie był tak samo uroczy). Ale gdy wspominała swoje dni u strasznego dostawcy hostingu, zaczęła się zastanawiać, czy może przydałoby jej się też trochę prywatności.
 
-„Brzmi na to, że potrzebujesz” — powiedział Kapitan Kube — „przestrzeni nazw.”
+„Wygląda na to, że potrzebujesz” — powiedział Kapitan Kube — „przestrzeni nazw”.
 
 ## p21 — notatka: przestrzenie nazw
 
