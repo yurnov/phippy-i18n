@@ -1,8 +1,8 @@
 # Contributing
 
 Translations of CNCF Phippy books into Ukrainian and Polish. Native speakers welcome —
-especially reviewers. Neither translation has been reviewed by anyone but its author yet, so
-review is worth more here than new text.
+especially reviewers. The Polish book text has not been reviewed by anyone but its author yet,
+so review is worth more here than new text.
 
 ## Ground rules
 
