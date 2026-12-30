@@ -1,8 +1,8 @@
 # Contributing
 
 Translations of CNCF Phippy books into Ukrainian and Polish. Native speakers welcome —
-especially reviewers. Neither translation has been reviewed by anyone but its author yet, so
-review is worth more here than new text.
+especially reviewers. The Polish book text has not been reviewed by anyone but its author yet,
+so review is worth more here than new text.
 
 ## Ground rules
 
@@ -120,6 +120,23 @@ Useful things to check, in rough order of value:
 - Are character names and their grammatical gender handled consistently
   (Phippy is *she* throughout)?
 - Does each page still fit the illustration it belongs to?
+
+## Releasing
+
+Pushing a `v*` tag publishes a release with the PDFs attached. A suffix, as in `v0.3.0-rc1`,
+makes it a pre-release. The tag has to be annotated, because its message becomes the release
+page: the first line goes into the title, the rest is the notes. Say what changed and which
+editions have been reviewed. `.github/release-footer.md` is added at the end of every release.
+
+```sh
+git tag -a v0.3.0 --cleanup=whitespace -F notes.md
+tools/release-notes.sh v0.3.0    # prints the title and notes as they will be published
+git push origin v0.3.0
+```
+
+- Without `--cleanup=whitespace` git drops every line that starts with `#`, Markdown headings
+  included.
+- Keep each paragraph on one line. GitHub turns a single line break into a visible one.
 
 ## Licence
 
