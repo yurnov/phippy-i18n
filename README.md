@@ -23,11 +23,11 @@ using the original illustrations.
 
 | Book | en | uk | pl | typeset |
 |---|---|---|---|---|
-| The Illustrated Children's Guide to Kubernetes | ✅ source | 🚧 draft, reviewed | 🚧 draft, unreviewed | ✅ generated |
+| The Illustrated Children's Guide to Kubernetes | ✅ source | 🚧 draft, reviewed | 🚧 draft, reviewed | ✅ generated |
 
-The Ukrainian glossary and book text have been reviewed by Vitalii Bondar, a native speaker.
-The Polish book text has not had a native-speaker review yet. That is the thing this
-repository most needs — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Each edition, glossary and book text, has been reviewed by a native speaker: the Ukrainian one
+by Vitalii Bondar, the Polish one by Justyna Misiak. Another read is still welcome — see
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 This edition is deliberately a *simplified* one: real text, real illustrations, generated
 reproducibly. A faithful reset of the original design — the original typeface, the hand-set

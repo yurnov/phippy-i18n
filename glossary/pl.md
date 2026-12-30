@@ -1,105 +1,129 @@
 # Polski słownik terminologiczny
 
-Zasady terminologiczne dla polskich tłumaczeń książek Phippy & Friends. Ustalone przez
-sprawdzenie, jak te pojęcia są *faktycznie* używane w polskiej lokalizacji dokumentacji
-Kubernetesa (`kubernetes.io/pl/`, źródło: repo `kubernetes/website`, katalog `content/pl/`) oraz
-w CNCF Cloud Native Glossary. Zasada nadrzędna: **znany angielski termin bije wymyślony polski
-odpowiednik** — nie zgadujemy, sprawdzamy, co już się przyjęło.
+Ten słownik określa, jak zostały przetłumaczone terminy techniczne w polskiej wersji książek
+Phippy & Friends.
 
-**CNCF Cloud Native Glossary (`glossary.cncf.io`) nie ma polskiej lokalizacji** — sprawdzone na
-stronie głównej: dostępne języki to m.in. bengalski, francuski, niemiecki, hindi, włoski,
-japoński, koreański, portugalski, rosyjski, chiński (uproszczony i tradycyjny), hiszpański,
-turecki, urdu i wietnamski. Polski nie jest wśród nich, więc dla polskiego jedynym realnym
-źródłem precedensu jest `kubernetes.io/pl/docs/`.
+Słownik i tekst książki zrecenzowała Justyna Misiak, dla której język polski jest językiem
+ojczystym.
 
-Ważna uwaga o samej dokumentacji `kubernetes.io/pl/`: pokrycie jest nierówne. Strony przeglądowe
-(`_index.md`), Pody, Etykiety i Przestrzenie nazw są przetłumaczone i posłużyły za główne źródło
-niżej. Strony `Service` (`services-networking/service/`) i `Volumes` (`storage/volumes/`) **nie
-mają jeszcze polskiego tłumaczenia** (404 na `/pl/`, tylko `_index.md` sekcji istnieje po
-polsku) — dla tych dwóch terminów wnioskuję konwencję z tego, jak są używane *w innych*
-przetłumaczonych stronach (np. strona Namespaces cytuje `Service` i `usługi` wielokrotnie).
-Podobnie nie istnieje dedykowana strona `ReplicaSet` po polsku — wzorzec odmiany wyprowadzony
-przez analogię do `Deployment`, który w tłumaczonych stronach się odmienia.
+Polskie odpowiedniki zostały dobrane przede wszystkim na podstawie terminologii używanej w
+oficjalnej polskiej dokumentacji Kubernetesa (`kubernetes.io/pl/`, źródło: repo
+`kubernetes/website`, katalog `content/pl/`). W miarę możliwości sprawdzono również CNCF Cloud
+Native Glossary, aby upewnić się, że znaczenie poszczególnych terminów zostało właściwie
+zachowane.
+
+Nazwy i terminy powszechnie używane po angielsku w polskim środowisku technicznym nie zostały
+przetłumaczone na siłę. Nadrzędną zasadą było stosowanie terminologii już przyjętej w polskim
+środowisku technicznym. Jeśli powszechnie używany jest termin angielski, pozostawiono go w
+oryginale zamiast tworzyć jego sztuczny polski odpowiednik. W przypadku wątpliwości sprawdzano,
+jakie określenie jest już stosowane w polskiej dokumentacji.
+
+**CNCF Cloud Native Glossary (`glossary.cncf.io`) nie jest dostępny w języku polskim.** Wśród
+dostępnych tłumaczeń znajdują się m.in. wersje bengalska, francuska, niemiecka, hindi, włoska,
+japońska, koreańska, portugalska, rosyjska, chińska (uproszczona i tradycyjna), hiszpańska,
+turecka, urdu oraz wietnamska. Język polski nie jest obecnie dostępny, dlatego słownik CNCF nie
+może posłużyć do sprawdzenia, jakie polskie odpowiedniki tych terminów są już stosowane. W tym
+celu wykorzystana została polska dokumentacja Kubernetesa (`kubernetes.io/pl/docs/`).
+
+Dodatkowym źródłem jest oficjalny przewodnik „Tłumaczenie dokumentacji na język polski”
+([`contribute/localization-pl`](https://kubernetes.io/pl/docs/contribute/localization-pl/)),
+który zawiera zasady odmiany oraz krótki słownik. Powstał w 2020 roku i strony dokumentacji nie
+zawsze się do niego stosują. Istotne rozbieżności opisano w odpowiednich wierszach tabeli.
+
+Ważna uwaga dotycząca polskiej dokumentacji Kubernetesa (`kubernetes.io/pl/`): nie wszystkie jej
+części zostały przetłumaczone w takim samym zakresie. W języku polskim dostępne są strony główne
+poszczególnych sekcji (`_index.md`) oraz strony dotyczące Podów, Etykiet i Przestrzeni nazw. To
+właśnie te materiały posłużyły jako główne źródło terminologii przedstawionej poniżej. Strony
+poświęcone `Service` (`services-networking/service/`) i `Volumes` (`storage/volumes/`) nie mają
+jeszcze polskiego tłumaczenia. Ich odpowiedniki w polskiej wersji serwisu `/pl/` zwracają błąd
+404. Po polsku dostępne są jedynie strony główne sekcji, do których te materiały należą
+(`_index.md`). Dlatego w przypadku terminów `Service` i `Volume` sposób ich użycia został
+ustalony na podstawie innych stron, które mają polskie tłumaczenie. Na przykład na stronie
+dotyczącej Przestrzeni nazw wielokrotnie pojawia się zarówno nazwa `Service`, jak i polskie
+określenia „usługa” oraz „usługi”. Podobnie nie istnieje osobna polska strona dla `ReplicaSet`.
+Sposób odmiany tej nazwy został przyjęty przez analogię do `Deployment`, którego nazwa jest
+odmieniana na przetłumaczonych stronach dokumentacji. Dostępność polskich stron sprawdzono
+ponownie w grudniu 2026 roku.
 
 ## Tabela terminów
 
 | Angielski | Polski | Uzasadnienie / źródło |
 |---|---|---|
-| container | kontener | Ustalony termin w `kubernetes.io/pl` — "jeden lub więcej kontenerów", "środowisko uruchomieniowe kontenerów". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| cluster | klaster | Standardowy, w pełni spolszczony termin w dokumentacji PL — "Pody w klastrze Kubernetesa". [Przestrzenie nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
-| node | węzeł (w tekście), `Node` z wielkiej litery przy odwołaniu do rodzaju zasobu | Dokumentacja PL używa "węzeł" w zdaniach opisowych, a "Node" (z linkiem) gdy mowa o samym rodzaju obiektu API. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| app / application | aplikacja | Ustalony, w pełni spolszczony termin — "instancji danej aplikacji". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| hosting provider | dostawca hostingu | Standardowe polskie określenie branżowe; nie jest terminem Kubernetesa, więc bez precedensu w dokumentacji K8s — decyzja własna. |
-| filesystem | system plików | Ustalony termin — "systemu plików", "system plików". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| Pod | **Pod** — zachowane po angielsku, z wielkiej litery, odmieniane jak polski rzeczownik rodzaju męskiego bez apostrofu (Poda, Podzie, Pody, Podów, Podami) | Rodzaj obiektu API zawsze zachowany w oryginale i konsekwentnie odmieniany w całej dokumentacji PL — "W obrębie kontekstu Poda", "Kubernetes zarządza Podami". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| ReplicaSet | **ReplicaSet** — zachowane po angielsku, odmieniane bez apostrofu (ReplicaSetu, ReplicaSetem, ReplicaSety), analogicznie do `Deployment` → `Deploymentów` | Brak dedykowanej strony `ReplicaSet` po polsku; wzorzec odmiany "na sucho" (bez apostrofu, bo słowo kończy się spółgłoską wymawianą) wyprowadzony z `Deploymentów` w [Przestrzeniach nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
-| Service | usługa | Strona `Service` nie jest przetłumaczona, ale inne strony PL używają "usługa"/"usługi" jako głównego słowa w zdaniach, a "Service'ów" (z apostrofem) tylko przy wyliczaniu rodzajów zasobów. Tekst książki i tak pisze "a service" z małej litery, więc "usługa" pasuje bezpośrednio. [Przestrzenie nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
-| Namespace | przestrzeń nazw | Tytuł strony PL brzmi wprost "Przestrzenie nazw (ang. Namespaces)" i to jest forma dominująca w treści (choć dokumentacja miejscami miesza to z odmienianym "namespace'em" — dla książki dla dzieci konsekwentnie wybieram spolszczoną formę). [Przestrzenie nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
-| Volume | wolumin | Strona `Volumes` nie jest przetłumaczona, ale strona Podów używa spolszczonego "wolumin" konsekwentnie — "woluminów", "Woluminy pozwalają". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| label / nametag | etykieta (termin techniczny) / identyfikator (metafora w warstwie fabularnej) | "Etykieta" to ustalony termin PL — tytuł strony "Etykiety i selektory". Dla fabularnej metafory "name tag" (fizyczna plakietka/identyfikator wręczana przez kapitana) użyto "identyfikator", żeby zachować obrazowość dla dziecka; notatka techniczna (p11) jawnie łączy oba słowa. [Etykiety (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/labels/) |
-| service discovery | wykrywanie usług | Ustalone ogólnopolskie tłumaczenie w branży IT (nie tylko K8s). [tr-ex.me](https://tr-ex.me/t%C5%82umaczenie/angielski-polski/service+discovery), [howtointerview.pl](https://howtointerview.pl/definicje/co-to-jest-service-discovery/10893/) |
-| replica | replika | Ustalony termin — "Replikowane Pody". [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
-| deployment (słowo ogólne, "rolling deployments") | wdrożenie / wdrożenia kroczące | Standardowe polskie tłumaczenie "rolling deployment/update" w branży IT; brak polskiej strony `Deployment` do zacytowania wprost — decyzja własna oparta na powszechnym uzusie. |
-| load balancing | równoważenie obciążenia | Ustalony, powszechny polski termin informatyczny spoza samej dokumentacji K8s (strona `Service` nie jest przetłumaczona) — używany np. w polskiej literaturze sieciowej i na Wikipedii PL. |
-| scheduling | planowanie (główne, w zdaniach opisowych) / harmonogramowanie (w tytułach sekcji) | Tytuł strony PL: "Harmonogramowanie, pierwszeństwo i eksmisja", ale sama treść definiuje: "planowanie odnosi się do zapewnienia, że Pody są dopasowane do Węzłów". Dla listy pojęć w książce (p7) wybrano "planowanie" jako bardziej czytelne dla ogólnego kontekstu. [Harmonogramowanie (PL)](https://kubernetes.io/pl/docs/concepts/scheduling-eviction/) |
-| storage backend | backend pamięci masowej | "Backend" to ugruntowana, nieodmienialna/odmienialna bez adaptacji pożyczka w polskim żargonie IT (np. "backend aplikacji"); "pamięć masowa" to standardowe polskie określenie "storage". Strona `Volumes` nie jest przetłumaczona — decyzja własna oparta na uzusie branżowym. |
-| replication controller (fabularne określenie na p16, nie kapitalizowany rodzaj zasobu) | kontroler replikacji | Dosłownie ten sam zwrot pojawia się w dokumentacji PL: "Usługa i Kontroler Replikacji", "kontroler replikacji (`replicationcontroller`)". [Etykiety (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/labels/) |
+| Kubernetes | **Kubernetes** — odmieniany (Kubernetesa, Kubernetesie, Kubernetesem) | Zgodnie z przewodnikiem: „Odmieniamy: Kubernetesa, Kubernetesem itp.”. Forma nieodmienna pozostaje w połączeniach takich jak „projekt Kubernetes” (str. 9). [Przewodnik po tłumaczeniu (PL)](https://kubernetes.io/pl/docs/contribute/localization-pl/) |
+| container | kontener | Ustalony termin w `kubernetes.io/pl` — „jeden lub więcej kontenerów”, „środowisko uruchomieniowe kontenerów”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| cluster | klaster | Standardowy, w pełni spolszczony termin w dokumentacji PL — „Pody w klastrze Kubernetesa”. [Przestrzenie nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
+| node | węzeł (w tekście), `Node` z wielkiej litery przy odwołaniu do rodzaju zasobu | Dokumentacja PL używa „węzeł” w zdaniach opisowych, a „Node” (z linkiem) gdy mowa o samym rodzaju obiektu API. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| app / application | aplikacja | Ustalony, w pełni spolszczony termin — „instancji danej aplikacji”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| hosting provider | dostawca hostingu | Standardowe polskie określenie branżowe; nie jest terminem specyficznym dla Kubernetesa i nie występuje w jego dokumentacji, dlatego użycie jest kwestią przyjętej konwencji. |
+| filesystem | system plików | Ustalony termin — „system plików”, „systemu plików”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| Pod | **Pod** — termin zachowany w oryginalnej, angielskiej formie, zapisywany wielką literą i odmieniany w polskim tekście bez apostrofu (Poda, Podzie, Pody, Podów, Podami) | Nazwa rodzaju obiektu API pozostaje w oryginale; w polskiej dokumentacji jej formy fleksyjne są stosowane konsekwentnie — „W obrębie kontekstu Poda”, „Kubernetes zarządza Podami”. Przewodnik po tłumaczeniu podaje zapis małą literą („poda”), jednak na stronach dokumentacji przeważa wielka litera. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| ReplicaSet | **ReplicaSet** — termin zachowany w oryginalnej, angielskiej formie, zapisywany wielką literą i odmieniany w polskim tekście bez apostrofu (ReplicaSetu, ReplicaSetem, ReplicaSety), analogicznie do `Deployment` → `Deploymentów` | Brak dedykowanej polskiej strony dotyczącej obiektu `ReplicaSet`; sposób odmiany przyjęto analogicznie do innych angielskich nazw zakończonych w wymowie spółgłoską `Deployment` → `Deploymentów` zgodnie z użyciem w [Przestrzeniach nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
+| Service | usługa | Dedykowana strona dotycząca `Service` nie została przetłumaczona na język polski, jednak na innych polskojęzycznych stronach dokumentacji jako podstawowego odpowiednika tego terminu używa się form „usługa”/„usługi”. Forma „Service'ów” (z apostrofem) pojawia się jedynie przy wyliczaniu rodzajów zasobów. Na części stron używane jest również słowo „serwis”, ale „usługa” występuje częściej. W tekście książki termin „service” jest zapisywany małą literą, dlatego „usługa” jest bezpośrednim i najbardziej naturalnym odpowiednikiem. [Usługi i sieci (PL)](https://kubernetes.io/pl/docs/concepts/services-networking/) |
+| Namespace | przestrzeń nazw | Tytuł polskiej wersji strony brzmi wprost „Przestrzenie nazw (ang. Namespaces)” i to jest forma dominująca w treści dokumentacji. Miejscami pojawia się również odmieniana forma „namespace” (np. „namespace'u”, „namespace'ach”), jednak ze względu na charakter książki dla dzieci konsekwentnie stosuje się spolszczony i bardziej przystępny termin „przestrzeń nazw”. [Przestrzenie nazw (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/namespaces/) |
+| Volume | wolumin | Strona `Volumes` nie została przetłumaczona na język polski, jednak na polskojęzycznej stronie dotyczącej Podów używana jest przede wszystkim spolszczona forma „wolumin”, m.in. w wyrażeniach „tych woluminów” czy „Woluminy pozwalają również na”; sporadycznie pojawia się także „wolumen”. Przewodnik po tłumaczeniu podaje „volume (opcjonalnie: wolumin)”. Dlatego również w książce stosuje się termin „wolumin”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| label / nametag | etykieta (termin techniczny) / identyfikator (metafora w warstwie fabularnej) | „Etykieta” jest ustalonym polskim terminem technicznym — występuje m.in. w tytule strony „Etykiety i selektory”. W opowieści „nametag” oznacza fizyczną plakietkę z nazwą wręczaną przez kapitana, dlatego termin ten jest tłumaczony jako bardziej obrazowy i zrozumiały dla dziecka „identyfikator”. Notatka techniczna na str. 11 bezpośrednio łączy określenie „identyfikator” z technicznym terminem „etykieta”. [Etykiety (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/labels/) |
+| service discovery | wykrywanie usług | Jest to powszechnie przyjęty polski odpowiednik tego terminu w branży IT, stosowany nie tylko w kontekście Kubernetesa. [tr-ex.me](https://tr-ex.me/t%C5%82umaczenie/angielski-polski/service+discovery), [howtointerview.pl](https://howtointerview.pl/definicje/co-to-jest-service-discovery/10893/) |
+| replica | replika | Ustalony termin — „Replika” jest przyjętym polskim odpowiednikiem terminu „replica” w terminologii informatycznej i odnosi się do jednej z wielu równoważnych kopii tego samego zasobu. Takie nazewnictwo jest również zgodne z polską dokumentacją Kubernetesa, w której występują powiązane określenia, takie jak „Replikowane Pody” i „zapewnić replikację”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| rolling deploys / rolling deployments | aktualizacje stopniowe | Określenie z oficjalnego przewodnika po tłumaczeniu, w którym „rolling update” to „aktualizacje stopniowe”. W samouczku pojawiają się również „płynne aktualizacje”. Wcześniej w książce używano formy „wdrożenia kroczące”, która nie występuje w polskiej dokumentacji. [Przewodnik po tłumaczeniu (PL)](https://kubernetes.io/pl/docs/contribute/localization-pl/), [Aktualizacje Rolling Update (PL)](https://kubernetes.io/pl/docs/tutorials/kubernetes-basics/update/update-intro/) |
+| load balancing | równoważenie obciążenia | Termin występuje bezpośrednio w polskiej dokumentacji Kubernetesa — tytuł sekcji brzmi „Usługi, równoważenie obciążenia i sieci w Kubernetesie”. Jest to również ustalony i powszechnie stosowany polski termin informatyczny, szczególnie w kontekście sieci komputerowych i systemów rozproszonych. [Usługi i sieci (PL)](https://kubernetes.io/pl/docs/concepts/services-networking/) |
+| scheduling | planowanie (główne, w zdaniach opisowych) / harmonogramowanie (w tytułach sekcji) | W polskiej dokumentacji Kubernetesa tytuł odpowiedniej strony brzmi „Harmonogramowanie, pierwszeństwo i eksmisja”, natomiast w jej treści termin ten objaśniany jest jako „planowanie”, odnoszące się do dopasowywania Podów do Węzłów. W liście pojęć na str. 7 książki zastosowano formę „planowanie”, ponieważ jest bardziej przystępna i naturalna w ogólnym, nietechnicznym kontekście. W wypunktowaniu na tej samej stronie zamiast terminu opisano czynność: „decydować, gdzie uruchamiać kontenery”. [Harmonogramowanie (PL)](https://kubernetes.io/pl/docs/concepts/scheduling-eviction/) |
+| storage backend | backend pamięci masowej | „Backend” jest ugruntowanym zapożyczeniem powszechnie stosowanym w polskiej terminologii informatycznej, np. w określeniu „backend aplikacji”, dlatego pozostawiono go bez tłumaczenia. „Pamięć masowa” jest natomiast standardowym polskim odpowiednikiem terminu „storage”. Ponieważ strona Kubernetesa dotycząca `Volumes` nie została przetłumaczona na język polski, zastosowana terminologia opiera się na powszechnym użyciu tych określeń w polskiej branży IT. |
+| replication controller | kontroler replikacji | Na str. 16 książki określenie „replication controller” występuje jako nazwa opisowa, a nie jako zapisana wielką literą nazwa rodzaju zasobu, dlatego zastosowano polską formę „kontroler replikacji”. Jest to termin stosowany bezpośrednio w polskiej dokumentacji Kubernetesa, m.in. w sformułowaniach „Usługa i Kontroler Replikacji” oraz „kontroler replikacji” (`replicationcontroller`). [Etykiety (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/labels/) |
+| pod template | szablon Poda | Termin występuje w polskiej dokumentacji, m.in. jako tytuł sekcji „Szablony Poda”. [Pody (PL)](https://kubernetes.io/pl/docs/concepts/workloads/pods/) |
+| label selector | selektor etykiet | Ustalony termin — „Selektor etykiet jest podstawowym mechanizmem grupującym”. [Etykiety (PL)](https://kubernetes.io/pl/docs/concepts/overview/working-with-objects/labels/) |
+| Secret | sekret | W książce termin występuje raz, w liczbie mnogiej (str. 21). Odpowiada tytułowi sekcji „Sekrety (ang. Secret)” w polskiej dokumentacji. [Bezpieczeństwo (PL)](https://kubernetes.io/pl/docs/concepts/security/) |
+| persistent / ephemeral storage | trwała / tymczasowa pamięć masowa | Opis działu „Przechowywanie danych” brzmi „Trwałe i tymczasowe mechanizmy przechowywania danych”. Spotykane w dokumentacji określenie „pamięć ulotna” oznacza zwykle pamięć typu volatile, np. RAM, dlatego nie zostało użyte. [Przechowywanie danych (PL)](https://kubernetes.io/pl/docs/concepts/storage/) |
+| block storage | blokowa pamięć masowa | Termin nie występuje w polskiej dokumentacji Kubernetesa; przyjęto określenie stosowane w polskiej branży IT, spójne z „pamięcią masową” powyżej. |
+| overlay network | sieć nakładkowa | Termin nie występuje w polskiej dokumentacji Kubernetesa; przyjęto określenie stosowane w polskiej terminologii sieciowej. |
+| web server | serwer WWW | Określenie ogólne, niezwiązane z Kubernetesem. W dokumentacji pojawia się forma „serwer webowy”; wybór „serwera WWW” jest kwestią przyjętej konwencji. |
+| production | środowisko produkcyjne | Ustalony termin — „W środowisku produkcyjnym musisz zarządzać kontenerami”. [Przegląd (PL)](https://kubernetes.io/pl/docs/concepts/overview/) |
 
 ## Imiona postaci i odmiana
 
-- **Phippy** i **Goldie** — pozostawione w oryginalnej łacińskiej pisowni, bez odmiany
-  (nieodmienne w każdym przypadku, tak jak np. "Mary" czy "Kathy" w polskim tekście). Rodzaj
-  żeński jest przenoszony wyłącznie przez odmianę czasowników i przymiotników ("była",
-  "powiedziała", "zrobiła", "przyjaciółkami") — konsekwentnie w całej książce, zgodnie z
-  wymaganiem, że Phippy i Goldie są rodzaju żeńskiego przez cały tekst.
-- **Kapitan Kube** — polskie słowo pospolite "kapitan" odmienia się normalnie (Kapitana,
-  Kapitanowi, Kapitanem...), a "Kube" pozostaje nieodmienne, tak jak polski wzorzec
-  "tytuł/rzeczownik pospolity + obce nazwisko" (por. "Pan Smith", "Pana Smith"). Rodzaj męski
-  konsekwentnie ("powiedział", "zasugerował").
-- **Wieloryb** (bez własnego imienia w oryginale) — "wieloryb" jest w polskim rodzaju męskiego z
-  natury, więc odpowiada zaimkowi "he" z oryginału bez dodatkowej decyzji.
-- Nie znaleziono żadnego istniejącego polskojęzycznego materiału CNCF ani społecznościowego
-  dotyczącego Phippy (sprawdzone wyszukiwaniem) — więc nie było ustalonych wcześniej form imion
-  do naśladowania; powyższe decyzje są autorskie dla tego tłumaczenia.
+- **Phippy** i **Goldie** — imiona pozostawiono w oryginalnej pisowni i bez odmiany przez
+  przypadki, podobnie jak angielskie imiona „Mary” czy „Kathy” w polskim tekście. Rodzaj żeński
+  postaci jest zaznaczany za pomocą odpowiednich form czasowników, przymiotników i innych
+  odmiennych części mowy, np. „była”, „powiedziała”, „zrobiła” czy „przyjaciółkami”. Zasada ta
+  jest stosowana konsekwentnie w całej książce, dzięki czemu Phippy i Goldie są przedstawiane
+  jako postacie rodzaju żeńskiego bez ingerowania w oryginalną formę ich imion.
+- **Kapitan Kube** — polski rzeczownik pospolity „kapitan” odmienia się zgodnie z zasadami
+  języka polskiego („Kapitana”, „Kapitanowi”, „Kapitanem”), natomiast „Kube” pozostaje
+  nieodmienne. Konstrukcja ta odpowiada wzorcowi „tytuł lub rzeczownik pospolity + obca nazwa
+  własna”, np. „Pan Smith” — „Pana Smith”. Rodzaj męski postaci jest konsekwentnie zaznaczany
+  za pomocą odpowiednich form czasowników, np. „powiedział” czy „zasugerował”.
+- **Wieloryb** — postać nie ma własnego imienia w oryginale. Określenie „wieloryb” ma w języku
+  polskim rodzaj męski, dlatego naturalnie odpowiada używanemu w oryginale zaimkowi „he” i nie
+  wymaga dodatkowej decyzji dotyczącej rodzaju postaci.
+- Nie znaleziono istniejących polskojęzycznych materiałów CNCF ani materiałów społecznościowych
+  dotyczących Phippy (na podstawie przeprowadzonego wyszukiwania). Nie ma zatem ustalonych
+  wcześniej polskich form imion, do których można byłoby się odwołać. Powyższe rozwiązania
+  zostały przyjęte na potrzeby tego tłumaczenia.
 
 ## Dobór rejestru i adaptacje żartów/gry słów
 
-- **Kubernetes = greckie słowo na kapitana statku; „Cybernetic”/„Gubernatorial” się z niego
-  wywodzą (p9).** Przetłumaczone wprost — polskie "cybernetyka" i "gubernator" mają dokładnie
-  ten sam grecki rdzeń, więc etymologiczne powiązanie przenosi się bez żadnej adaptacji.
-- **„genetics and sheep” → żart o klonowaniu (p14).** Przetłumaczone dosłownie ("genetyka i
-  owce") — odniesienie do owcy Dolly jest w Polsce równie rozpoznawalne jak w krajach
-  anglojęzycznych, więc żart nie wymagał adaptacji.
-- **Powtórzenie słowa „service” (p17): „A service tells... what services your application
-  provides”.** W polskim tekście oba znaczenia i tak wychodzą jako "usługa"/"usługi", więc gra
-  słów oryginału zachowuje się przy okazji, bez dodatkowego zabiegu.
-- **„name tag” / „labels” (p10–p11).** Angielski oryginał tłumaczy etykiety Kubernetesa metaforą
-  fizycznej plakietki z imieniem. Rozdzielono to świadomie: na stronie fabularnej (p10) — 
-  "identyfikator" (przedmiot, który dziecko rozpozna — plakietka konferencyjna), na stronie
-  technicznej (p11) — formalne "etykieta", z jawnym zdaniem łączącym oba słowa ("Kubernetes
-  wykorzystuje etykiety jako swego rodzaju „identyfikatory”..."), żeby metafora nie zgubiła się
-  między stronami.
-- **Phippy / PHP.** Gra słów w imieniu (Phippy ⟷ PHP) nie została "przetłumaczona" — oba
-  pozostają w oryginalnej łacińskiej pisowni, więc polski czytelnik ma dokładnie taki sam dostęp
-  do tego skojarzenia, jak czytelnik angielski.
-- **Rejestr.** Strony fabularne pisane klasyczną polską dykcją baśniową ("Dawno, dawno temu żyła
-  sobie...", zakończenie "I tak Phippy żyła długo i szczęśliwie") — mają dobrze brzmieć czytane
-  dziecku na głos. Strony z notatką techniczną unikają narracyjnych ozdobników i trzymają się
-  rejestru zbliżonego do dokumentacji.
-
-## Do sprawdzenia przez native speakera
-
-- Odmiana **ReplicaSet** (ReplicaSetu / ReplicaSetem / ReplicaSety) jest wyprowadzona przez
-  analogię (brak polskiej strony źródłowej) — warto potwierdzić, że brzmi naturalnie, a nie
-  sztucznie.
-- Wybór **„identyfikator”** dla fabularnego „name tag” to autorska decyzja pomostowa do
-  „etykiety” — warto sprawdzić, czy metafora działa dobrze czytana dziecku na głos.
-- Konsekwentne użycie **„przestrzeń nazw”** zamiast odmienianego „Namespace'a” — dokumentacja PL
-  sama miesza obie formy; dla książki dla dzieci uproszczono do jednej, spolszczonej formy.
-  Warto potwierdzić, że to uproszczenie jest pożądane także z punktu widzenia późniejszej
-  spójności z ewentualnymi kolejnymi książkami z serii.
-- **„wdrożenia kroczące”** dla „rolling deployments” (p15) nie ma bezpośredniego oparcia w
-  przetłumaczonej stronie K8s (bo takiej nie ma) — sprawdzić, czy to najlepsze sformułowanie.
-- Ogólne brzmienie stron fabularnych czytane na głos dziecku — zgodnie z `CONTRIBUTING.md`, to
-  najważniejsze kryterium recenzji i wymaga żywego native speakera, nie tylko sprawdzenia
-  terminologii.
+- **Kubernetes = greckie słowo oznaczające kapitana statku; „Cybernetic”/„Gubernatorial” się
+  z niego wywodzą (str. 9).** Przetłumaczone bezpośrednio — polskie słowa „cybernetyka” i
+  „gubernator” wywodzą się z tego samego greckiego rdzenia, dlatego etymologiczne powiązanie
+  zostaje zachowane bez potrzeby dodatkowej adaptacji.
+- **„genetics and sheep” → żart o klonowaniu (str. 14).** Przetłumaczone dosłownie („genetyka i
+  owce”) — odniesienie do owcy Dolly jest w Polsce równie rozpoznawalne jak w krajach
+  anglojęzycznych, dlatego żart nie wymaga dodatkowej adaptacji.
+- **Powtórzenie słowa „service” (str. 17): „A service tells... what services your application
+  provides”.** W polskim tłumaczeniu oba użycia tego słowa odpowiadają formom
+  „usługa”/„usługi”, dzięki czemu gra słów z oryginału zostaje zachowana bez potrzeby
+  dodatkowej adaptacji.
+- **„name tag” / „labels” (str. 10–11).** Angielski oryginał objaśnia etykiety Kubernetesa za
+  pomocą metafory fizycznej plakietki z imieniem. Terminy zostały świadomie rozdzielone:
+  w części fabularnej (str. 10) zastosowano „identyfikator” — określenie konkretnego i łatwo
+  rozpoznawalnego przedmiotu, takiego jak plakietka konferencyjna — natomiast w części
+  technicznej (str. 11) użyto formalnego terminu „etykieta”. Oba pojęcia łączy bezpośrednio
+  zdanie „Kubernetes wykorzystuje etykiety jako swego rodzaju »identyfikatory«...”, dzięki
+  czemu związek między metaforą a terminem technicznym zostaje zachowany.
+- **Phippy / PHP.** Gra słów zawarta w imieniu Phippy (Phippy ⟷ PHP) nie wymaga adaptacji —
+  zarówno „Phippy”, jak i „PHP” pozostają w oryginalnej pisowni, dzięki czemu skojarzenie
+  między nimi zostaje zachowane również w polskim tłumaczeniu.
+- **Rejestr.** W części fabularnej zastosowano klasyczną polską stylistykę baśniową („Dawno,
+  dawno temu żyła sobie...”, zakończenie „I tak Phippy żyła długo i szczęśliwie”), tak aby
+  tekst brzmiał naturalnie podczas czytania dziecku na głos. Notatki techniczne pozbawiono
+  narracyjnych ozdobników i utrzymano w rejestrze zbliżonym do polskiej dokumentacji
+  technicznej.
