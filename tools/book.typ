@@ -19,7 +19,7 @@
 #let CAP-X = 36pt // caption text block
 #let CAP-W = 724pt
 #let CAP-MID = 542pt // captions sit centred on this line
-#let CAP-H = 128pt
+#let CAP-H = 108pt // leaves 16pt under the last line, as in the original
 #let RULE-Y = data.layout.rule_y * ART-H
 #let TITLE-MID = 52pt
 #let BULLET-X = 64pt
@@ -75,17 +75,16 @@
 // A caption block, vertically centred on CAP-MID rather than top-aligned, which
 // is how the original sets them.
 #let caption(body, align-as: "justify", size: 16pt) = context {
-  let content = fit(body, start: size)
+  // Paragraphs are set close, as in the original. The type can then stay larger
+  // on the pages with a lot of dialogue.
+  let styled = {
+    set par(justify: align-as == "justify", leading: 0.55em, spacing: 0.75em)
+    set align(if align-as == "center" { center } else { left })
+    body
+  }
+  let content = fit(styled, start: size)
   let h = measure(block(width: CAP-W, content)).height
-  at(
-    CAP-X,
-    CAP-MID - h / 2,
-    block(width: CAP-W, {
-      set par(justify: align-as == "justify", leading: 0.55em)
-      set align(if align-as == "center" { center } else { left })
-      content
-    }),
-  )
+  at(CAP-X, CAP-MID - h / 2, block(width: CAP-W, content))
 }
 
 #let paragraphs(page) = {
@@ -96,13 +95,14 @@
 
 // Every illustrated page in the original fades the artwork out behind its
 // caption rather than butting text against a hard edge.
-#let fade-out() = {
-  place(top + left, dy: FADE-TOP, rect(
+#let fade-out(bottom: FADE-BOT) = {
+  let top-edge = bottom - (FADE-BOT - FADE-TOP)
+  place(top + left, dy: top-edge, rect(
     width: PW,
     height: FADE-BOT - FADE-TOP,
     fill: gradient.linear(rgb(255, 255, 255, 0), white, angle: 90deg),
   ))
-  place(top + left, dy: FADE-BOT, rect(width: PW, height: PH - FADE-BOT, fill: white))
+  place(top + left, dy: bottom, rect(width: PW, height: PH - bottom, fill: white))
 }
 
 #let bullets(items) = {
@@ -306,7 +306,9 @@
   set text(hyphenate: align-as == "justify")
 
   at(0pt, 0pt, art(page))
-  fade-out()
+  // The p16 illustration is shorter than the rest. The fade has to finish where
+  // the picture does, or its bottom edge shows as a line through the caption.
+  context fade-out(bottom: calc.min(FADE-BOT, measure(art(page)).height))
   caption(paragraphs(page), align-as: align-as, size: size)
 }
 
@@ -332,13 +334,14 @@
   at(0pt, 0pt, block(width: PW, height: TITLE-MID * 2, {
     set align(center + horizon)
     set text(hyphenate: false)
-    fit(
-      text(fill: TEAL, inline(page.title)),
-      width: PW - 96pt,
-      height: TITLE-MID * 2,
-      start: 54pt,
-      min: 30pt,
-    )
+    // A title is one line, so it is the width that has to fit. `fit` only looks
+    // at the height, and let a long title run up to the page edges.
+    context {
+      let line(size) = text(size: size, fill: TEAL, inline(page.title))
+      let size = 54pt
+      while size > 30pt and measure(line(size)).width > PW - 96pt { size -= 0.25pt }
+      line(size)
+    }
   }))
 
   // The bullets share the band with the diagram: usually beside it, but on the

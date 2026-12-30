@@ -50,12 +50,18 @@ DIAGRAM_BOX = {
     7:  (0.470, 0.27, 0.93, 0.65),
     9:  (0.520, 0.27, 1.00, 0.88),
     11: (0.060, 0.50, 1.00, 0.88),
-    13: (0.478, 0.27, 0.96, 0.78),
+    13: (0.430, 0.27, 0.96, 0.78),
     15: (0.420, 0.27, 1.00, 1.00),
-    17: (0.495, 0.20, 1.00, 1.00),
-    19: (0.495, 0.20, 1.00, 1.00),
-    21: (0.495, 0.20, 1.00, 1.00),
+    17: (0.450, 0.14, 1.00, 1.00),
+    19: (0.450, 0.14, 1.00, 1.00),
+    21: (0.450, 0.14, 1.00, 1.00),
 }
+
+# On these pages the card is drawn at a slant and reaches past the bullets or up
+# to the title, so no box holds all of it without catching some English as well.
+# The lettering never touches the card: keeping only the ink connected to it
+# drops the text and leaves the card whole.
+CARD_PAGES = {13, 17, 19, 21}
 
 # The cover title occupies everything below this line; only open water is there.
 COVER_TITLE_TOP = 0.50
@@ -129,6 +135,33 @@ def trim(rgba: np.ndarray, pad: int = 8) -> tuple[np.ndarray, tuple[int, int, in
     y0, y1 = max(int(ys.min()) - pad, 0), min(int(ys.max()) + pad + 1, rgba.shape[0])
     x0, x1 = max(int(xs.min()) - pad, 0), min(int(xs.max()) + pad + 1, rgba.shape[1])
     return rgba[y0:y1, x0:x1], (x0, y0, x1, y1)
+
+
+def _fill_runs(mask: np.ndarray, seed: np.ndarray) -> np.ndarray:
+    """Every horizontal run of `mask` that contains a seed pixel, in full."""
+    starts = mask.copy()
+    starts[:, 1:] &= ~mask[:, :-1]
+    run = np.cumsum(starts.ravel()).reshape(mask.shape)
+    hit = np.bincount(run[seed], minlength=int(run.max()) + 1) > 0
+    return hit[run] & mask
+
+
+def keep_card(rgba: np.ndarray) -> np.ndarray:
+    """Clear everything that is not connected to the card in the middle."""
+    ink = rgba[..., 3] > 20
+    card = np.zeros_like(ink)
+    card[ink.shape[0] // 2, ink.shape[1] // 2] = True
+    if not (card & ink).any():
+        raise SystemExit("the middle of the box is not on the card")
+    size = 0
+    while card.sum() != size:
+        size = card.sum()
+        card = _fill_runs(ink, card)
+        card = _fill_runs(ink.T, card.T).T
+    # The soft edge around the ink is below the threshold; take it back.
+    out = rgba.copy()
+    out[..., 3][~_dilate(card, 3)] = 0
+    return out
 
 
 def _dilate(a: np.ndarray, n: int) -> np.ndarray:
@@ -247,7 +280,10 @@ def main() -> None:
         fx0, fy0, fx1, fy1 = DIAGRAM_BOX[pno]
         bx0, by0 = int(fx0 * NOTE_WIDTH), int(fy0 * height)
         bx1, by1 = int(fx1 * NOTE_WIDTH), int(fy1 * height)
-        cut, (tx0, ty0, tx1, ty1) = trim(rgba[by0:by1, bx0:bx1])
+        box = rgba[by0:by1, bx0:bx1]
+        if pno in CARD_PAGES:
+            box = keep_card(box)
+        cut, (tx0, ty0, tx1, ty1) = trim(box)
         name = f"note-{pno:02d}.png"
         Image.fromarray(cut, "RGBA").save(ART / name, optimize=True)
         # Where this sits on the slide, as a fraction of the page's image area.
