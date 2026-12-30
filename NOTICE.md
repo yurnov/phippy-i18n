@@ -39,6 +39,8 @@ This is an **unofficial community translation**, not published or endorsed by CN
   illustration is otherwise altered, redrawn or recoloured.
 - The technical-note titles and bullet lists were transcribed by eye, because they are
   flattened into the page images rather than present as text.
+- The Ukrainian edition adds a few short explanations the original does not have (p9, p15,
+  p17, p20), including one extra bullet on the p15 technical note.
 - Two typos in the original are corrected rather than translated: "Philsophia" (p9) and
   "Kurbernetes" (p17).
 - The CNCF logo on the credits page is the **current** horizontal colour lockup, where the
