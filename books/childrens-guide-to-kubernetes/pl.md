@@ -125,9 +125,9 @@ Phippy miała nietypowe zainteresowania — bardzo lubiła genetykę i owce. Zap
 
 - Mają *szablon Poda* do tworzenia dowolnej liczby kopii Poda
 - Zapewniają logikę skalowania Poda w górę i w dół
-- Można ich używać do wdrożeń kroczących
+- Można ich używać do aktualizacji stopniowych
 
-ReplicaSety zapewniają sposób zarządzania dowolną liczbą Podów. ReplicaSet zawiera szablon Poda, który można replikować dowolną liczbę razy. Za pośrednictwem ReplicaSetu Kubernetes zarządza cyklem życia Twoich Podów, w tym skalowaniem w górę i w dół, wdrożeniami kroczącymi oraz monitorowaniem.
+ReplicaSety zapewniają sposób zarządzania dowolną liczbą Podów. ReplicaSet zawiera szablon Poda, który można replikować dowolną liczbę razy. Za pośrednictwem ReplicaSetu Kubernetes zarządza cyklem życia Twoich Podów, w tym skalowaniem w górę i w dół, aktualizacjami stopniowymi oraz monitorowaniem.
 
 ## p16 — opowieść: tunel
 
