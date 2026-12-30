@@ -38,28 +38,31 @@ in the Ukrainian documentation was used to settle it.
 > Deployment, Volume, Namespace, за винятком терміна node (вузол). Назви об'єктів Kubernetes
 > вважаємо за іменники ч.р. і відмінюємо за допомогою апострофа: Pod'ів, Deployment'ами.
 
-Kubernetes object/kind names stay in English, capitalized, treated as masculine loanwords:
-consonant-ending singular gets genitive `-а` via apostrophe (`Pod'а`, `ReplicaSet'а`);
-vowel-ending singular is not declined (`Service`, `Volume`, `Namespace`); plural uses the
-bare English form (`Pods`, `Services`, `Volumes` — not a Ukrainianized `-и`/`-ів` ending).
+Kubernetes object/kind names stay in English, capitalized. In this book:
 
-The plural rule is stated explicitly in loc_uk ("У множині використовуємо англійську форму:
-користуватися Services, спільні Volumes"). Current pages mostly follow it, with one large
-exception: Pod is declined. `Podʼи`, `Podʼів` and the other plural forms appear 3,616 times
-against 24 for bare `Pods`, while `Services` (230), `ReplicaSets` (63) and `Deployments` (61)
-stay in English. The written rule is followed here for every kind, Pod included. See Open
-questions.
+- **Pod is declined in both numbers**, with an apostrophe: `Pod'а`, `Pod'і`, `Pod'и`, `Pod'ів`,
+  `Pod'ам`.
+- **Every other kind is not declined**, and its plural is the bare English form: `Service` and
+  `Services`, `ReplicaSet` and `ReplicaSets`, `Volumes`, `Secrets`.
+
+loc_uk itself asks for the English form in every plural, Pod included ("У множині
+використовуємо англійську форму: користуватися Services, спільні Volumes"), and for a genitive
+in `-а` after a consonant, which would give `ReplicaSet'а`. On current pages Pod is the
+exception: its declined plural appears 3,616 times against 24 for bare `Pods`, while `Services`
+(230), `ReplicaSets` (63) and `Deployments` (61) stay in English, and `ReplicaSet` is never
+declined. The book follows that usage. The reviewer also found `Pod'и` better read aloud than
+`Pods` (issue #2, item 8). Namespace and Volume are separate cases, see their rows.
 
 ## Term table
 
 | English | Ukrainian | Rationale / source |
 |---|---|---|
 | Kubernetes | Kubernetes (unchanged, never declined) | Consistent across every fetched `kubernetes.io/uk` page (e.g. "документація Kubernetes", "у Kubernetes") — treated as an invariant brand name. |
-| Pod (API kind) | Pod (declined: Pod'а gen.sg, Pod'ом instr.sg; plural Pods) | loc_uk core rule; matches `glossary/pod.md`. |
+| Pod (API kind) | Pod (declined: Pod'а gen.sg, Pod'ом instr.sg; plural Pod'и, Pod'ів, Pod'ам) | Core rule above; matches `glossary/pod.md` and the concept page, titled "Podʼи". |
 | Service (API kind) | Service (undeclined, vowel-ending; plural Services) | loc_uk dictionary: two separate entries — "Service \| Service (як об'єкт Kubernetes)" vs "service \| сервіс (як службова програма)". **Service** is used when naming the object itself (p17: "Service повідомляє…", "порти Service"). |
-| service (generic/common noun) | сервіс | loc_uk dictionary, same entry as above; also matches "виявлення сервісу" in the same dictionary. Used for "what services your application provides" (p17). |
-| service discovery | виявлення сервісу | loc_uk dictionary, exact entry, in the singular. Current pages use the plural "виявлення сервісів" (14 times; the singular does not occur outside loc_uk). See Open questions. |
-| ReplicaSet | ReplicaSet (plural ReplicaSets) | Not in loc_uk's dictionary table by name, but covered by the general object-name rule, and `glossary/replica-set.md` keeps it in English. The English source book already capitalizes "ReplicaSets" as a proper term (p14–15), so no change of register was needed. The genitive on p15 is left undeclined — see Open questions. |
+| service (generic/common noun) | сервіс | loc_uk dictionary, same entry as above. Used for "what services your application provides" (p17). |
+| service discovery | виявлення сервісів | Current pages use the plural (14 times). loc_uk's dictionary has the singular "виявлення сервісу", which does not occur anywhere else in the Ukrainian docs. |
+| ReplicaSet | ReplicaSet (plural ReplicaSets) | Not in loc_uk's dictionary table by name, but covered by the general object-name rule, and `glossary/replica-set.md` keeps it in English. The English source book already capitalizes "ReplicaSets" as a proper term (p14–15), so no change of register was needed. Not declined, per the core rule above (p15: "попередник ReplicaSet"). |
 | replica | репліка (note pages and p16), копія (p20) | loc_uk dictionary has "replica \| репліка", kept in the notes and glossed there as «копія Pod'а»; `glossary/replica.md` explains it the same way ("копії обʼєктів Pod"). On p16, «репліка» preserves the link to ReplicaSets on p15; on p20, «копія» renders the English "replicated pod". «Репліка» also means a line of dialogue in general Ukrainian. |
 | Namespace (API kind) | простір імен (translated, lowercase) | **Deviates from loc_uk's literal object-name rule**, which lists Namespace among the untranslated kinds. Current pages translate it: "простір імен" in all its forms appears 1,248 times against 37 for "Namespace". `glossary/namespace.md` keeps the English title with `aka: Простір імен`. It also reads far better aloud in a children's book than a bare "Namespace" mid-sentence. The reviewer agreed (issue #2, item 9). At its first mention, on p20, the English term follows in parentheses, since that is the word a reader will search for. |
 | Volume (API kind) | Volume (undeclined, vowel-ending) | loc_uk core rule, kept as the object name. Current pages translate it as `том`: `glossary/volume.md` is titled "Том" and the concept page "Томи". See Open questions. |
@@ -80,7 +83,7 @@ questions.
 | storage backend | система зберігання даних | "система зберігання" is used on current pages (20 times), next to "бекенд сховища" (12 times), which reads as an awkward doubled loanword in a children's book. |
 | production (p9 note) | робоче середовище | loc_uk dictionary has "production \| прод" (community slang), too casual for a neutral register. «Продакшн-середовище» was the earlier choice; «робоче середовище» says the same in plain Ukrainian, with a short gloss for a child on p9. Current pages use «промислове середовище» or «промислове оточення». |
 | replication controller (p15, p16) | контролер реплікації | Translated descriptively because the original writes it in lowercase inside the story. `ReplicationController` is a real API kind, superseded by ReplicaSet; a bullet added on p15 says so, because p16 uses the older term right after ReplicaSet is introduced. The lowercase form also occurs on current pages, and "контролер" is in the loc_uk dictionary. |
-| rolling deploys / rolling deployments (p15) | послідовні оновлення | loc_uk dictionary: "rolling update \| послідовне оновлення". Current pages mostly say "поетапне оновлення" (65 times against 3). See Open questions. |
+| rolling deploys / rolling deployments (p15) | поетапні оновлення | Current pages mostly say "поетапне оновлення" (65 times against 3 for "послідовне", which is loc_uk's dictionary entry for "rolling update"). |
 | pod template (p15) | шаблон Pod'а | Matches current pages ("шаблон Podʼа"). |
 | label selector (p17) | селектор міток | Matches current pages ("селектор міток"). |
 | overlay network (p13) | оверлейна мережа | Matches current pages ("оверлейна мережа"). |
@@ -148,13 +151,6 @@ The glossary and the book text were reviewed by Vitalii Bondar, a native speaker
 PR #3). What is left are decisions for this edition. In most of them the written rule or
 dictionary (loc_uk) and current pages disagree.
 
-1. **Plural of Pod: `Pods` or `Pod'и`.** loc_uk asks for `Pods`; current pages decline Pod and
-   leave the other kinds in English. The reviewer finds `Pod'и` better read aloud. The book uses
-   `Pods` everywhere, so it is consistent either way.
-2. **`Volume` or `том`.** loc_uk keeps `Volume`; current pages use `том`. For Namespace this
+1. **`Volume` or `том`.** loc_uk keeps `Volume`; current pages use `том`. For Namespace this
    glossary sided with the pages, so keeping `Volume` needs its own reason.
-3. **Genitive of ReplicaSet (p15, "попередник ReplicaSet").** By the core rule it would be
-   `ReplicaSet'а`; current pages never decline it.
-4. **Service discovery (p17): "виявлення сервісу" or "виявлення сервісів".**
-5. **Rolling deploys (p15): "послідовні" or "поетапні оновлення".**
-6. **Block storage (p19): "блочне" or "блокове сховище".**
+2. **Block storage (p19): "блочне" or "блокове сховище".**
