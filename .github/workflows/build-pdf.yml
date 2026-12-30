@@ -64,6 +64,10 @@ jobs:
           # repository's "Latest release" badge while still publishing the files.
           flags=()
           case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+          # First line is the title, the notes start after the blank line below it.
+          tools/release-notes.sh "$GITHUB_REF_NAME" > release.md
+          tail -n +3 release.md > notes.md
           gh release create "$GITHUB_REF_NAME" build/*.pdf "${flags[@]}" \
-            --title "$GITHUB_REF_NAME" \
-            --notes "Unofficial community translations of the CNCF Phippy books, built from this tag. The translations have not had a native-speaker review yet. Original work copyright The Linux Foundation on behalf of the CNCF, licensed CC-BY-4.0; these translations carry the same licence. See NOTICE.md."
+            --verify-tag \
+            --title "$(head -n 1 release.md)" \
+            --notes-file notes.md

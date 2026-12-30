@@ -54,6 +54,7 @@ tools/
     book.typ        the Typst template
     build.sh        build every translation into build/
     pdftext.py      stdlib PDF text extractor, used to check en.md against the original
+    release-notes.sh  title and notes of a release, from its tag
 ```
 
 Book-first rather than language-first: it keeps `en`/`uk`/`pl` side by side for review, while
