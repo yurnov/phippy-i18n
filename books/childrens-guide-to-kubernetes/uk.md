@@ -33,6 +33,7 @@ reviewers:
 Український переклад
 
 - Переклад: Юрій Новоставський
+- Редактор: Віталій Бондар
 
 > Права на персонажів Фіппі, капітана Кюба та на книгу The Children's Illustrated Guide to Kubernetes належать The Linux Foundation від імені Cloud Native Computing Foundation. Вони поширюються за ліцензією Creative Commons Attribution 4.0 International (CC-BY-4.0). Див. phippy.io.
 >
