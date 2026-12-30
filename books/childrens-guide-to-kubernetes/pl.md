@@ -111,7 +111,7 @@ Kapitan Kube zasugerował, że aplikacja mogłaby przenieść swój kontener do 
 - Udajemy, że jeden z tych kontenerów nie istnieje
 - Pod jest połączony z resztą środowiska przez sieć nakładkową
 
-Pod reprezentuje uruchamialną jednostkę pracy. Zazwyczaj wewnątrz Poda działa pojedynczy kontener, ale gdy kilka kontenerów jest ze sobą ściśle powiązanych, można zdecydować się na uruchomienie więcej niż jednego kontenera w obrębie tego samego Poda. Kubernetes bierze na siebie zadanie podłączenia Poda do sieci i do reszty środowiska Kubernetes.
+Pod reprezentuje uruchamialną jednostkę pracy. Zazwyczaj wewnątrz Poda działa pojedynczy kontener, ale gdy kilka kontenerów jest ze sobą ściśle powiązanych, można zdecydować się na uruchomienie więcej niż jednego kontenera w obrębie tego samego Poda. Kubernetes bierze na siebie zadanie podłączenia Poda do sieci i do reszty środowiska Kubernetesa.
 
 ## p14 — opowieść: klonowanie
 
@@ -147,7 +147,7 @@ Nie zdążył nawet skończyć zdania, gdy między kontrolerem replikacji Phippy
 - Zapewniają stały adres usługi
 - Znajdują Pody po selektorze etykiet
 
-Usługa informuje resztę środowiska Kubernetes (w tym inne Pody i ReplicaSety) o tym, jakie usługi udostępnia Twoja aplikacja. Podczas gdy Pody powstają i znikają, adres IP oraz port usługi pozostają niezmienne. Inne aplikacje mogą odnaleźć Twoją usługę dzięki mechanizmowi wykrywania usług Kubernetes.
+Usługa informuje resztę środowiska Kubernetesa (w tym inne Pody i ReplicaSety) o tym, jakie usługi udostępnia Twoja aplikacja. Podczas gdy Pody powstają i znikają, adres IP oraz port usługi pozostają niezmienne. Inne aplikacje mogą odnaleźć Twoją usługę dzięki mechanizmowi wykrywania usług w Kubernetesie.
 
 ## p18 — opowieść: prezent od Goldie
 
