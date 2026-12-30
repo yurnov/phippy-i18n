@@ -75,7 +75,7 @@ Kontener zapewnia odizolowany kontekst, w którym aplikacja może działać raze
 
 ## p8 — opowieść: Kapitan Kube
 
-Wieloryb wzruszył ramionami. „Przykro mi, mała” — powiedział i zniknął pod powierzchnią oceanu. Ale zanim Phippy zdążyła się choćby zasmucić, na horyzoncie pojawił się kapitan, sterujący ogromnym statkiem. Statek zbudowany był z dziesiątek tratw powiązanych ze sobą, ale z zewnątrz wyglądał jak jeden wielki statek.
+Wieloryb wzruszył ramionami. „Przykro mi, mała” — powiedział i zniknął pod powierzchnią oceanu. Ale zanim Phippy zdążyła się choćby zasmucić, na horyzoncie pojawił się kapitan, sterujący ogromnym statkiem. Statek zbudowany był z dziesiątek tratw powiązanych ze sobą, ale z zewnątrz wyglądał jak jedna wielka całość.
 
 „Witaj, mała aplikacjo! Nazywam się Kapitan Kube” — powiedział mądry, stary kapitan.
 
@@ -153,11 +153,11 @@ Usługa informuje resztę środowiska Kubernetesa (w tym inne Pody i ReplicaSety
 
 ## p18 — opowieść: prezent od Goldie
 
-Phippy zaczęła zwiedzać resztę statku. Nie minęło wiele czasu, a poznała Goldie i szybko zostały najlepszymi przyjaciółkami. Pewnego dnia Goldie zrobiła coś niezwykłego — dała Phippy prezent. Phippy spojrzała na niego tylko raz, a z jej oka popłynęła najsmutniejsza z łez.
+Phippy zaczęła zwiedzać resztę statku. Nie minęło wiele czasu, a poznała Goldie i szybko zostały najlepszymi przyjaciółkami. Pewnego dnia Goldie zrobiła coś niezwykłego — dała Phippy prezent. Phippy spojrzała na niego, a z jej oka popłynęła najsmutniejsza z łez.
 
 „Dlaczego jesteś taka smutna?” — zapytała Goldie.
 
-„Uwielbiam ten prezent, ale nie mam gdzie go schować” — pociągnęła nosem Phippy.
+„Uwielbiam ten prezent, ale nie mam gdzie go schować!” — pociągnęła nosem Phippy.
 
 Ale Goldie wiedziała, co robić: „A może schowasz go w woluminie?”
 
